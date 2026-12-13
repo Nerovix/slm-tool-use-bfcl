@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+models/
+data/raw/
+data/sft_generic/
+data/sft_targeted/
+results/*/checkpoints/
+*.safetensors
+!adapters/**/adapters.safetensors
+!adapters/**/adapter_model.safetensors
+logs/
+.env

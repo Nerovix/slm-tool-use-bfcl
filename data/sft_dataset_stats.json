@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "bfcl_leakage_removed": {
+    "xlam": 6,
+    "toolace": 0
+  },
+  "sft_generic": {
+    "train_count": 3000,
+    "valid_count": 200,
+    "source_breakdown_train": {
+      "xlam_generic": 3000
+    },
+    "avg_tokens_train": 514.1
+  },
+  "sft_targeted": {
+    "train_count": 3000,
+    "valid_count": 200,
+    "source_breakdown_train": {
+      "xlam_parallel": 799,
+      "xlam_hard_neg_irrelevance": 379,
+      "toolace_multiturn_text": 301,
+      "xlam_multi_cand": 400,
+      "toolace_nocall": 377,
+      "toolace_single_call": 453,
+      "toolace_multiturn_call": 291
+    },
+    "avg_tokens_train": 648.2
+  }
+}

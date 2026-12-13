@@ -1,0 +1,17 @@
+[project]
+name = "slm-tool-use-bfcl"
+version = "0.1.0"
+description = "SLM Tool Use Exploration & SFT Enhancement on Qwen3-1.7B with BFCL v4"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "bfcl-eval==2026.3.23",
+    "mlx-lm==0.32.2",
+    "datasets>=4.0.0",
+    "pyarrow<20",
+    "huggingface-hub>=0.30.0",
+    "modelscope>=1.30.0",
+    "soundfile>=0.13.0",
+    "safetensors>=0.4.0",
+    "pyyaml>=6.0.0",
+    "tqdm>=4.66.0",
+]
