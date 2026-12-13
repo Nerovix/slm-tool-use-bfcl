@@ -5,7 +5,7 @@ description = "SLM Tool Use Exploration & SFT Enhancement on Qwen3-1.7B with BFC
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "bfcl-eval==2026.3.23",
-    "mlx-lm==0.32.2",
+    "mlx-lm==0.32.2; sys_platform == 'darwin'",
     "datasets>=4.0.0",
     "pyarrow<20",
     "huggingface-hub>=0.30.0",
