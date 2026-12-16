@@ -1,0 +1,158 @@
+{
+  "model_label": "sft_targeted",
+  "adapter_path": "adapters/sft_targeted",
+  "seed": 42,
+  "conditions": {
+    "original": {
+      "micro_accuracy": 0.741667,
+      "correct": 89,
+      "total": 120,
+      "tool_selection_acc": 0.9083,
+      "zero_call_rate": 0.0833,
+      "per_category": {
+        "simple_python": {
+          "accuracy": 0.825,
+          "correct": 33,
+          "total": 40,
+          "parseable_rate": 0.95,
+          "tool_selection_acc": 0.95,
+          "zero_call_rate": 0.05,
+          "avg_out_tok": 39.5
+        },
+        "multiple": {
+          "accuracy": 0.825,
+          "correct": 33,
+          "total": 40,
+          "parseable_rate": 0.975,
+          "tool_selection_acc": 0.975,
+          "zero_call_rate": 0.025,
+          "avg_out_tok": 37.6
+        },
+        "live_simple": {
+          "accuracy": 0.575,
+          "correct": 23,
+          "total": 40,
+          "parseable_rate": 0.825,
+          "tool_selection_acc": 0.8,
+          "zero_call_rate": 0.175,
+          "avg_out_tok": 55.2
+        }
+      }
+    },
+    "obfuscated_names": {
+      "micro_accuracy": 0.708333,
+      "correct": 85,
+      "total": 120,
+      "tool_selection_acc": 0.8667,
+      "zero_call_rate": 0.0667,
+      "per_category": {
+        "simple_python": {
+          "accuracy": 0.825,
+          "correct": 33,
+          "total": 40,
+          "parseable_rate": 0.95,
+          "tool_selection_acc": 0.95,
+          "zero_call_rate": 0.05,
+          "avg_out_tok": 40.7
+        },
+        "multiple": {
+          "accuracy": 0.675,
+          "correct": 27,
+          "total": 40,
+          "parseable_rate": 1.0,
+          "tool_selection_acc": 0.825,
+          "zero_call_rate": 0.0,
+          "avg_out_tok": 38.2
+        },
+        "live_simple": {
+          "accuracy": 0.625,
+          "correct": 25,
+          "total": 40,
+          "parseable_rate": 0.85,
+          "tool_selection_acc": 0.825,
+          "zero_call_rate": 0.15,
+          "avg_out_tok": 51.0
+        }
+      }
+    },
+    "distractors_plus3": {
+      "micro_accuracy": 0.75,
+      "correct": 90,
+      "total": 120,
+      "tool_selection_acc": 0.9,
+      "zero_call_rate": 0.0833,
+      "per_category": {
+        "simple_python": {
+          "accuracy": 0.85,
+          "correct": 34,
+          "total": 40,
+          "parseable_rate": 1.0,
+          "tool_selection_acc": 1.0,
+          "zero_call_rate": 0.0,
+          "avg_out_tok": 36.1
+        },
+        "multiple": {
+          "accuracy": 0.825,
+          "correct": 33,
+          "total": 40,
+          "parseable_rate": 0.975,
+          "tool_selection_acc": 0.95,
+          "zero_call_rate": 0.025,
+          "avg_out_tok": 37.2
+        },
+        "live_simple": {
+          "accuracy": 0.575,
+          "correct": 23,
+          "total": 40,
+          "parseable_rate": 0.775,
+          "tool_selection_acc": 0.75,
+          "zero_call_rate": 0.225,
+          "avg_out_tok": 43.6
+        }
+      }
+    },
+    "distractors_plus6": {
+      "micro_accuracy": 0.758333,
+      "correct": 91,
+      "total": 120,
+      "tool_selection_acc": 0.9167,
+      "zero_call_rate": 0.0833,
+      "per_category": {
+        "simple_python": {
+          "accuracy": 0.825,
+          "correct": 33,
+          "total": 40,
+          "parseable_rate": 0.975,
+          "tool_selection_acc": 0.975,
+          "zero_call_rate": 0.025,
+          "avg_out_tok": 36.1
+        },
+        "multiple": {
+          "accuracy": 0.875,
+          "correct": 35,
+          "total": 40,
+          "parseable_rate": 0.975,
+          "tool_selection_acc": 0.975,
+          "zero_call_rate": 0.025,
+          "avg_out_tok": 37.4
+        },
+        "live_simple": {
+          "accuracy": 0.575,
+          "correct": 23,
+          "total": 40,
+          "parseable_rate": 0.8,
+          "tool_selection_acc": 0.8,
+          "zero_call_rate": 0.2,
+          "avg_out_tok": 43.4
+        }
+      }
+    }
+  },
+  "missing_required_param": {
+    "total": 81,
+    "proper_abstention_count": 32,
+    "proper_abstention_rate": 0.3951,
+    "premature_call_count": 49,
+    "premature_call_rate": 0.6049
+  }
+}

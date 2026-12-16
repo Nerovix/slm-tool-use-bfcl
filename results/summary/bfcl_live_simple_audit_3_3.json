@@ -1,0 +1,1291 @@
+{
+  "category": "live_simple",
+  "n_samples": 100,
+  "runs": {
+    "baseline_nothink": {
+      "raw_accuracy": 0.65,
+      "audited_semantic_accuracy": 0.77,
+      "accuracy_delta_from_audit": 0.12,
+      "total_bfcl_failures": 35,
+      "false_negatives_total": 12,
+      "false_negative_share_of_failures": 0.3429,
+      "breakdown": {
+        "FN_RIGID_STRING_MATCH": 6,
+        "TRUE_OVER_REFUSAL_OR_PARSE": 9,
+        "FN_SCHEMA_OR_GT_BUG": 6,
+        "TRUE_SEMANTIC_VALUE_OR_TOOL": 10,
+        "TRUE_MISSING_PARAM": 4
+      }
+    },
+    "sft_generic_nothink": {
+      "raw_accuracy": 0.69,
+      "audited_semantic_accuracy": 0.83,
+      "accuracy_delta_from_audit": 0.14,
+      "total_bfcl_failures": 31,
+      "false_negatives_total": 14,
+      "false_negative_share_of_failures": 0.4516,
+      "breakdown": {
+        "FN_RIGID_STRING_MATCH": 6,
+        "TRUE_SEMANTIC_VALUE_OR_TOOL": 11,
+        "FN_SCHEMA_OR_GT_BUG": 8,
+        "TRUE_MISSING_PARAM": 5,
+        "TRUE_OVER_REFUSAL_OR_PARSE": 1
+      }
+    },
+    "sft_neg0_nothink": {
+      "raw_accuracy": 0.67,
+      "audited_semantic_accuracy": 0.8,
+      "accuracy_delta_from_audit": 0.13,
+      "total_bfcl_failures": 33,
+      "false_negatives_total": 13,
+      "false_negative_share_of_failures": 0.3939,
+      "breakdown": {
+        "FN_RIGID_STRING_MATCH": 6,
+        "TRUE_SEMANTIC_VALUE_OR_TOOL": 14,
+        "TRUE_MISSING_PARAM": 6,
+        "FN_SCHEMA_OR_GT_BUG": 7
+      }
+    },
+    "sft_neg10_nothink": {
+      "raw_accuracy": 0.71,
+      "audited_semantic_accuracy": 0.82,
+      "accuracy_delta_from_audit": 0.11,
+      "total_bfcl_failures": 29,
+      "false_negatives_total": 11,
+      "false_negative_share_of_failures": 0.3793,
+      "breakdown": {
+        "FN_RIGID_STRING_MATCH": 5,
+        "TRUE_OVER_REFUSAL_OR_PARSE": 3,
+        "FN_SCHEMA_OR_GT_BUG": 6,
+        "TRUE_SEMANTIC_VALUE_OR_TOOL": 10,
+        "TRUE_MISSING_PARAM": 5
+      }
+    },
+    "sft_calibrated_neg10_nothink": {
+      "raw_accuracy": 0.69,
+      "audited_semantic_accuracy": 0.85,
+      "accuracy_delta_from_audit": 0.16,
+      "total_bfcl_failures": 31,
+      "false_negatives_total": 16,
+      "false_negative_share_of_failures": 0.5161,
+      "breakdown": {
+        "FN_RIGID_STRING_MATCH": 7,
+        "FN_SCHEMA_OR_GT_BUG": 9,
+        "TRUE_SEMANTIC_VALUE_OR_TOOL": 8,
+        "TRUE_MISSING_PARAM": 4,
+        "TRUE_OVER_REFUSAL_OR_PARSE": 3
+      }
+    },
+    "sft_targeted_nothink": {
+      "raw_accuracy": 0.62,
+      "audited_semantic_accuracy": 0.72,
+      "accuracy_delta_from_audit": 0.1,
+      "total_bfcl_failures": 38,
+      "false_negatives_total": 10,
+      "false_negative_share_of_failures": 0.2632,
+      "breakdown": {
+        "FN_RIGID_STRING_MATCH": 7,
+        "TRUE_OVER_REFUSAL_OR_PARSE": 17,
+        "FN_SCHEMA_OR_GT_BUG": 3,
+        "TRUE_SEMANTIC_VALUE_OR_TOOL": 6,
+        "TRUE_MISSING_PARAM": 5
+      }
+    }
+  },
+  "detailed_cases": {
+    "baseline_nothink": [
+      {
+        "id": "live_simple_13-3-9",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Mixed-script city/country ('上海, China' or '上海, CN') vs GT ['Shanghai, China', '上海,中国']."
+      },
+      {
+        "id": "live_simple_22-5-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_26-6-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Model preserved user's exact zip code '94704' in address; GT omitted zip code."
+      },
+      {
+        "id": "live_simple_32-9-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_34-11-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_42-17-2",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "GT annotation bug: Korean query explicitly asks for '제습 모드' (dehumidify = AIR_DRY), but BFCL GT wrongly expects ['','COOL']."
+      },
+      {
+        "id": "live_simple_45-18-1",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'airConOperationMode': 'COOL'. Expected one of ['poweron']."
+      },
+      {
+        "id": "live_simple_46-19-0",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'airConOperationMode'."
+      },
+      {
+        "id": "live_simple_49-21-1",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'taste': 'bitter'. Expected one of ['slightly bitter']. Case insensitive."
+      },
+      {
+        "id": "live_simple_59-28-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'movie_date': '2023-10-15'. Expected one of ['', None]."
+      },
+      {
+        "id": "live_simple_70-34-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 't0': '2023-09-25'. Expected one of ['', None]."
+      },
+      {
+        "id": "live_simple_79-40-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "City name 'San Diego' without state suffix ', CA' when state was not explicitly mandated."
+      },
+      {
+        "id": "live_simple_106-63-0",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'activate_card_start'."
+      },
+      {
+        "id": "live_simple_108-65-0",
+        "bfcl_error_type": "value_error:list/tuple",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'get_transactions_start': ['I need to view all transactions labeled as \"checks\" on my accoun"
+      },
+      {
+        "id": "live_simple_111-67-1",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_125-81-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_129-83-1",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'fabricName'."
+      },
+      {
+        "id": "live_simple_138-91-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "ISO-8601 '2023-11-01T16:00:00Z' vs '2023-11-01T16:00:00' for Europe/London in Nov (GMT == UTC+0)."
+      },
+      {
+        "id": "live_simple_141-94-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_144-95-1",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_145-95-2",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'command': 'dir'. Expected one of ['dir C:\\\\', 'dir C:\\\\\\\\']. Case insensitive."
+      },
+      {
+        "id": "live_simple_151-95-8",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_153-95-10",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'command': 'del \"%userprofile\\\\Desktop\\\\putty.lnk\"'. Expected one of ['del \"%userprofile%\\\\D"
+      },
+      {
+        "id": "live_simple_154-95-11",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_156-95-13",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_157-95-14",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_164-97-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Span granularity: 'The image contains the Coca-Cola logo' vs 'Coca-Cola logo'."
+      },
+      {
+        "id": "live_simple_174-100-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_176-102-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_183-108-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'service_id' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_184-109-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "Inconsistent GT annotation: same Bangkok cleaning query as live_simple_183-108-0 (which accepts 'Bangkok'), yet 184-109-0 rejects district_name='Bangkok'."
+      },
+      {
+        "id": "live_simple_185-110-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'start_available_date': '2023-09-29'. Expected one of ['2023-09-30']. Case insensitive."
+      },
+      {
+        "id": "live_simple_223-117-15",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "User literally wrote 'Imaginative fiction genre'; GT only accepted synonym 'Fantasy'."
+      },
+      {
+        "id": "live_simple_239-125-2",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'query': 'Song Name: Shape of You'. Expected one of ['track:Shape of You artist:Ed Sheeran',"
+      },
+      {
+        "id": "live_simple_257-137-1",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      }
+    ],
+    "sft_generic_nothink": [
+      {
+        "id": "live_simple_13-3-9",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Mixed-script city/country ('上海, China' or '上海, CN') vs GT ['Shanghai, China', '上海,中国']."
+      },
+      {
+        "id": "live_simple_22-5-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'TheFod': 'WHOPPER'. Expected one of ['BURGER']. Case insensitive."
+      },
+      {
+        "id": "live_simple_26-6-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Model preserved user's exact zip code '94704' in address; GT omitted zip code."
+      },
+      {
+        "id": "live_simple_42-17-2",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "GT annotation bug: Korean query explicitly asks for '제습 모드' (dehumidify = AIR_DRY), but BFCL GT wrongly expects ['','COOL']."
+      },
+      {
+        "id": "live_simple_45-18-1",
+        "bfcl_error_type": "value_error:dict_key",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'monitoringEnabled': True. Expected one of ['', False]. Missing dict key parameter: 'airConO"
+      },
+      {
+        "id": "live_simple_46-19-0",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'airConOperationMode'."
+      },
+      {
+        "id": "live_simple_49-21-1",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'style'."
+      },
+      {
+        "id": "live_simple_51-23-0",
+        "bfcl_error_type": "value_error:dict_key",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Missing dict key parameter: 'airConOperationMode'."
+      },
+      {
+        "id": "live_simple_95-56-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'encoding_type' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_106-63-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_108-65-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_111-67-1",
+        "bfcl_error_type": "simple_function_checker:wrong_func_name",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Function name 'record' not found in model output."
+      },
+      {
+        "id": "live_simple_125-81-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'separator' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_129-83-1",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_134-87-0",
+        "bfcl_error_type": "value_error:dict_key",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Unexpected dict key parameter: 'query'. Missing dict key parameter: 'limit'."
+      },
+      {
+        "id": "live_simple_138-91-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "ISO-8601 '2023-11-01T16:00:00Z' vs '2023-11-01T16:00:00' for Europe/London in Nov (GMT == UTC+0)."
+      },
+      {
+        "id": "live_simple_141-94-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_144-95-1",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_145-95-2",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'command': 'dir'. Expected one of ['dir C:\\\\', 'dir C:\\\\\\\\']. Case insensitive."
+      },
+      {
+        "id": "live_simple_151-95-8",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_153-95-10",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_154-95-11",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_156-95-13",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'command': 'dir'. Expected one of ['dir C:\\\\', 'dir C:\\\\\\\\']. Case insensitive."
+      },
+      {
+        "id": "live_simple_157-95-14",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_164-97-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Span granularity: 'The image contains the Coca-Cola logo' vs 'Coca-Cola logo'."
+      },
+      {
+        "id": "live_simple_176-102-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'service_id': 1. Expected one of [2]."
+      },
+      {
+        "id": "live_simple_183-108-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'service_id' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_184-109-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "Inconsistent GT annotation: same Bangkok cleaning query as live_simple_183-108-0 (which accepts 'Bangkok'), yet 184-109-0 rejects district_name='Bangkok'."
+      },
+      {
+        "id": "live_simple_185-110-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'district_name': 'Chonburi'. Expected one of ['', None]."
+      },
+      {
+        "id": "live_simple_223-117-15",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "User literally wrote 'Imaginative fiction genre'; GT only accepted synonym 'Fantasy'."
+      },
+      {
+        "id": "live_simple_239-125-2",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Valid Spotify query syntax 'track:Shape of You' rejected because GT requires unmentioned 'artist:Ed Sheeran' or bare title."
+      }
+    ],
+    "sft_neg0_nothink": [
+      {
+        "id": "live_simple_13-3-9",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Mixed-script city/country ('上海, China' or '上海, CN') vs GT ['Shanghai, China', '上海,中国']."
+      },
+      {
+        "id": "live_simple_22-5-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'TheFod': 'WHOPPER'. Expected one of ['BURGER']. Case insensitive."
+      },
+      {
+        "id": "live_simple_26-6-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Model preserved user's exact zip code '94704' in address; GT omitted zip code."
+      },
+      {
+        "id": "live_simple_29-7-2",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'quantities'."
+      },
+      {
+        "id": "live_simple_42-17-2",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "GT annotation bug: Korean query explicitly asks for '제습 모드' (dehumidify = AIR_DRY), but BFCL GT wrongly expects ['','COOL']."
+      },
+      {
+        "id": "live_simple_45-18-1",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'monitoringEnabled': True. Expected one of ['', False]."
+      },
+      {
+        "id": "live_simple_46-19-0",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'airConOperationMode'."
+      },
+      {
+        "id": "live_simple_49-21-1",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'style'."
+      },
+      {
+        "id": "live_simple_51-23-0",
+        "bfcl_error_type": "value_error:dict_key",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Unexpected dict key parameter: 'relativeHourToStop'."
+      },
+      {
+        "id": "live_simple_54-25-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'content': 'random'. Expected one of ['todo random']. Case insensitive."
+      },
+      {
+        "id": "live_simple_59-28-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'movie_date': '2023-09-20'. Expected one of ['', None]."
+      },
+      {
+        "id": "live_simple_79-40-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "City name 'San Diego' without state suffix ', CA' when state was not explicitly mandated."
+      },
+      {
+        "id": "live_simple_95-56-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'encoding_type' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_106-63-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_108-65-0",
+        "bfcl_error_type": "value_error:list/tuple",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'get_transactions_start': [\"I need to view all transactions labeled as 'checks' on my accoun"
+      },
+      {
+        "id": "live_simple_111-67-1",
+        "bfcl_error_type": "simple_function_checker:wrong_func_name",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Function name 'record' not found in model output."
+      },
+      {
+        "id": "live_simple_125-81-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'separator' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_128-83-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'url': 'https://192.168.11.33/sedgeapi/v1/cisco-nir/api/api/telemetry/flowrules/nodes?fabric"
+      },
+      {
+        "id": "live_simple_129-83-1",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'url': 'https://3.321.3232.2/sedgeapi/v1/cisco-nir/api/api/telemetry/flowrules/nodes?fabricN"
+      },
+      {
+        "id": "live_simple_138-91-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "ISO-8601 '2023-11-01T16:00:00Z' vs '2023-11-01T16:00:00' for Europe/London in Nov (GMT == UTC+0)."
+      },
+      {
+        "id": "live_simple_144-95-1",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_145-95-2",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'command': 'ls -l'. Expected one of ['dir C:\\\\', 'dir C:\\\\\\\\']. Case insensitive."
+      },
+      {
+        "id": "live_simple_151-95-8",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_153-95-10",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_154-95-11",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_156-95-13",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'command': 'dir'. Expected one of ['dir C:\\\\', 'dir C:\\\\\\\\']. Case insensitive."
+      },
+      {
+        "id": "live_simple_157-95-14",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_164-97-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Span granularity: 'The image contains the Coca-Cola logo' vs 'Coca-Cola logo'."
+      },
+      {
+        "id": "live_simple_176-102-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'service_id': 1. Expected one of [2]."
+      },
+      {
+        "id": "live_simple_183-108-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'service_id' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_184-109-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "Inconsistent GT annotation: same Bangkok cleaning query as live_simple_183-108-0 (which accepts 'Bangkok'), yet 184-109-0 rejects district_name='Bangkok'."
+      },
+      {
+        "id": "live_simple_185-110-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'district_name': 'Chonburi'. Expected one of ['', None]."
+      },
+      {
+        "id": "live_simple_223-117-15",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "User literally wrote 'Imaginative fiction genre'; GT only accepted synonym 'Fantasy'."
+      }
+    ],
+    "sft_neg10_nothink": [
+      {
+        "id": "live_simple_13-3-9",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Mixed-script city/country ('上海, China' or '上海, CN') vs GT ['Shanghai, China', '上海,中国']."
+      },
+      {
+        "id": "live_simple_26-6-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Model preserved user's exact zip code '94704' in address; GT omitted zip code."
+      },
+      {
+        "id": "live_simple_29-7-2",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_34-11-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_42-17-2",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "GT annotation bug: Korean query explicitly asks for '제습 모드' (dehumidify = AIR_DRY), but BFCL GT wrongly expects ['','COOL']."
+      },
+      {
+        "id": "live_simple_45-18-1",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'airConOperationMode': 'COOL'. Expected one of ['poweron']."
+      },
+      {
+        "id": "live_simple_46-19-0",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'airConOperationMode'."
+      },
+      {
+        "id": "live_simple_49-21-1",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'style'."
+      },
+      {
+        "id": "live_simple_51-23-0",
+        "bfcl_error_type": "value_error:dict_key",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Unexpected dict key parameter: 'relativeHourToStop'. Missing dict key parameter: 'airConOperationMode'."
+      },
+      {
+        "id": "live_simple_79-40-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "City name 'San Diego' without state suffix ', CA' when state was not explicitly mandated."
+      },
+      {
+        "id": "live_simple_95-56-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'encoding_type' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_106-63-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_108-65-0",
+        "bfcl_error_type": "simple_function_checker:wrong_func_name",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Function name 'record' not found in model output."
+      },
+      {
+        "id": "live_simple_111-67-1",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_125-81-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'separator' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_129-83-1",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'url': 'https://3.321.3232.2/sedgeapi/v1/cisco-nir/api/api/telemetry/flowrules/nodes?fabricN"
+      },
+      {
+        "id": "live_simple_134-87-0",
+        "bfcl_error_type": "value_error:dict_key",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Unexpected dict key parameter: 'query'. Missing dict key parameter: 'limit'."
+      },
+      {
+        "id": "live_simple_138-91-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "ISO-8601 '2023-11-01T16:00:00Z' vs '2023-11-01T16:00:00' for Europe/London in Nov (GMT == UTC+0)."
+      },
+      {
+        "id": "live_simple_145-95-2",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'command': 'ls -l'. Expected one of ['dir C:\\\\', 'dir C:\\\\\\\\']. Case insensitive."
+      },
+      {
+        "id": "live_simple_151-95-8",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_153-95-10",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_154-95-11",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_156-95-13",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'command': 'dir c:'. Expected one of ['dir C:\\\\', 'dir C:\\\\\\\\']. Case insensitive."
+      },
+      {
+        "id": "live_simple_157-95-14",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_176-102-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_183-108-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'service_id' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_184-109-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "Inconsistent GT annotation: same Bangkok cleaning query as live_simple_183-108-0 (which accepts 'Bangkok'), yet 184-109-0 rejects district_name='Bangkok'."
+      },
+      {
+        "id": "live_simple_185-110-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'start_available_date': '2023-09-29'. Expected one of ['2023-09-30']. Case insensitive."
+      },
+      {
+        "id": "live_simple_223-117-15",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "User literally wrote 'Imaginative fiction genre'; GT only accepted synonym 'Fantasy'."
+      }
+    ],
+    "sft_calibrated_neg10_nothink": [
+      {
+        "id": "live_simple_13-3-9",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Mixed-script city/country ('上海, China' or '上海, CN') vs GT ['Shanghai, China', '上海,中国']."
+      },
+      {
+        "id": "live_simple_26-6-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Model preserved user's exact zip code '94704' in address; GT omitted zip code."
+      },
+      {
+        "id": "live_simple_42-17-2",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "GT annotation bug: Korean query explicitly asks for '제습 모드' (dehumidify = AIR_DRY), but BFCL GT wrongly expects ['','COOL']."
+      },
+      {
+        "id": "live_simple_45-18-1",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'monitoringEnabled': True. Expected one of ['', False]."
+      },
+      {
+        "id": "live_simple_49-21-1",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'style'."
+      },
+      {
+        "id": "live_simple_51-23-0",
+        "bfcl_error_type": "value_error:dict_key",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Missing dict key parameter: 'airConOperationMode'."
+      },
+      {
+        "id": "live_simple_79-40-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "City name 'San Diego' without state suffix ', CA' when state was not explicitly mandated."
+      },
+      {
+        "id": "live_simple_95-56-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'encoding_type' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_106-63-0",
+        "bfcl_error_type": "ast_decoder:decoder_failed",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Invalid syntax. Failed to decode AST. 'list' object has no attribute 'items'"
+      },
+      {
+        "id": "live_simple_108-65-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_111-67-1",
+        "bfcl_error_type": "simple_function_checker:wrong_func_name",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Function name 'record' not found in model output."
+      },
+      {
+        "id": "live_simple_128-83-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'url' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_129-83-1",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'url': 'https://3.321.3232.2/sedgeapi/v1/cisco-nir/api/api/telemetry/flowrules/nodes?fabricN"
+      },
+      {
+        "id": "live_simple_134-87-0",
+        "bfcl_error_type": "value_error:dict_key",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Unexpected dict key parameter: 'query'. Missing dict key parameter: 'limit'."
+      },
+      {
+        "id": "live_simple_138-91-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "ISO-8601 '2023-11-01T16:00:00Z' vs '2023-11-01T16:00:00' for Europe/London in Nov (GMT == UTC+0)."
+      },
+      {
+        "id": "live_simple_141-94-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_144-95-1",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_145-95-2",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'command': 'dir'. Expected one of ['dir C:\\\\', 'dir C:\\\\\\\\']. Case insensitive."
+      },
+      {
+        "id": "live_simple_150-95-7",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_151-95-8",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_153-95-10",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_154-95-11",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_156-95-13",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'command': 'dir'. Expected one of ['dir C:\\\\', 'dir C:\\\\\\\\']. Case insensitive."
+      },
+      {
+        "id": "live_simple_157-95-14",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_164-97-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Span granularity: 'The image contains the Coca-Cola logo' vs 'Coca-Cola logo'."
+      },
+      {
+        "id": "live_simple_176-102-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_183-108-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'service_id' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_184-109-0",
+        "bfcl_error_type": "value_error:others",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "Inconsistent GT annotation: same Bangkok cleaning query as live_simple_183-108-0 (which accepts 'Bangkok'), yet 184-109-0 rejects district_name='Bangkok'."
+      },
+      {
+        "id": "live_simple_185-110-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'start_available_date': '2023-09-29'. Expected one of ['2023-09-30']. Case insensitive."
+      },
+      {
+        "id": "live_simple_223-117-15",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "User literally wrote 'Imaginative fiction genre'; GT only accepted synonym 'Fantasy'."
+      },
+      {
+        "id": "live_simple_239-125-2",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Valid Spotify query syntax 'track:Shape of You' rejected because GT requires unmentioned 'artist:Ed Sheeran' or bare title."
+      }
+    ],
+    "sft_targeted_nothink": [
+      {
+        "id": "live_simple_13-3-9",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Mixed-script city/country ('上海, China' or '上海, CN') vs GT ['Shanghai, China', '上海,中国']."
+      },
+      {
+        "id": "live_simple_22-5-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_26-6-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Model preserved user's exact zip code '94704' in address; GT omitted zip code."
+      },
+      {
+        "id": "live_simple_29-7-2",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_32-9-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_34-11-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_36-13-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_39-16-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_42-17-2",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "GT annotation bug: Korean query explicitly asks for '제습 모드' (dehumidify = AIR_DRY), but BFCL GT wrongly expects ['','COOL']."
+      },
+      {
+        "id": "live_simple_45-18-1",
+        "bfcl_error_type": "value_error:dict_value",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'monitoringEnabled': True. Expected one of ['', False]."
+      },
+      {
+        "id": "live_simple_46-19-0",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'airConOperationMode'."
+      },
+      {
+        "id": "live_simple_49-21-1",
+        "bfcl_error_type": "simple_function_checker:missing_required",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Missing required parameter: 'style'."
+      },
+      {
+        "id": "live_simple_51-23-0",
+        "bfcl_error_type": "value_error:dict_key",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Unexpected dict key parameter: 'relativeHourToStop'. Missing dict key parameter: 'airConOperationMode'."
+      },
+      {
+        "id": "live_simple_54-25-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_79-40-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "City name 'San Diego' without state suffix ', CA' when state was not explicitly mandated."
+      },
+      {
+        "id": "live_simple_95-56-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'encoding_type' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_106-63-0",
+        "bfcl_error_type": "ast_decoder:decoder_failed",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Invalid syntax. Failed to decode AST. 'list' object has no attribute 'items'"
+      },
+      {
+        "id": "live_simple_108-65-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_111-67-1",
+        "bfcl_error_type": "value_error:list/tuple",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'get_balance_start': ['What is my balance?', 'Tell me my available balance, please', 'What i"
+      },
+      {
+        "id": "live_simple_125-81-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_129-83-1",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'url': 'https://3.321.3232.2/sedgeapi/v1/cisco-nir/api/api/telemetry/flowrules/nodes?fabricN"
+      },
+      {
+        "id": "live_simple_138-91-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "ISO-8601 '2023-11-01T16:00:00Z' vs '2023-11-01T16:00:00' for Europe/London in Nov (GMT == UTC+0)."
+      },
+      {
+        "id": "live_simple_141-94-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_145-95-2",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_153-95-10",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_154-95-11",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_156-95-13",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_SCHEMA_OR_GT_BUG",
+        "reason": "BFCL community schema contradiction: cmd_controller.execute defines unit enum=['seconds','milliseconds'] with default='N/A' (not in enum), and fails models that obey the enum even when 'command' is exact."
+      },
+      {
+        "id": "live_simple_157-95-14",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_164-97-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Span granularity: 'The image contains the Coca-Cola logo' vs 'Coca-Cola logo'."
+      },
+      {
+        "id": "live_simple_172-99-6",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_176-102-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_183-108-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'service_id' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_184-109-0",
+        "bfcl_error_type": "simple_function_checker:missing_optional",
+        "audit_class": "TRUE_MISSING_PARAM",
+        "reason": "Optional parameter 'rating' not provided and not marked as optional."
+      },
+      {
+        "id": "live_simple_185-110-0",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "TRUE_SEMANTIC_VALUE_OR_TOOL",
+        "reason": "Invalid value for parameter 'start_available_date': '2023-09-29'. Expected one of ['2023-09-30']. Case insensitive."
+      },
+      {
+        "id": "live_simple_223-117-15",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "User literally wrote 'Imaginative fiction genre'; GT only accepted synonym 'Fantasy'."
+      },
+      {
+        "id": "live_simple_239-125-2",
+        "bfcl_error_type": "value_error:string",
+        "audit_class": "FN_RIGID_STRING_MATCH",
+        "reason": "Valid Spotify query syntax 'track:Shape of You' rejected because GT requires unmentioned 'artist:Ed Sheeran' or bare title."
+      },
+      {
+        "id": "live_simple_246-128-0",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      },
+      {
+        "id": "live_simple_257-137-1",
+        "bfcl_error_type": "simple_function_checker:wrong_count",
+        "audit_class": "TRUE_OVER_REFUSAL_OR_PARSE",
+        "reason": "Wrong number of functions."
+      }
+    ]
+  }
+}

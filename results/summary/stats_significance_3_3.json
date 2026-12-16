@@ -1,0 +1,1154 @@
+{
+  "baseline": "baseline_nothink",
+  "runs": {
+    "baseline_nothink": {
+      "bootstrap_95ci": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "acc": 0.83913,
+          "ci95_low": 0.817391,
+          "ci95_high": 0.86
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "acc": 0.630769,
+          "ci95_low": 0.573077,
+          "ci95_high": 0.688462
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "acc": 0.800709,
+          "ci95_low": 0.780142,
+          "ci95_high": 0.821277
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "acc": 0.844444,
+          "ci95_low": 0.805556,
+          "ci95_high": 0.880556
+        },
+        "multi_turn_micro": {
+          "n": 100,
+          "acc": 0.07,
+          "ci95_low": 0.02,
+          "ci95_high": 0.12
+        }
+      },
+      "mcnemar_vs_baseline": {},
+      "unnested_ast_errors": {
+        "total_callable_samples": 1410,
+        "total_failures": 281,
+        "unnested_breakdown": {
+          "param_value_error": 99,
+          "wrong_call_count_nonzero": 56,
+          "parallel_arg_or_value_mismatch": 42,
+          "param_type_error": 32,
+          "over_refusal_or_parse_fail": 27,
+          "missing_optional_total": 12,
+          "wrong_tool_selection": 6,
+          "missing_required_param": 4,
+          "other": 3
+        },
+        "per_category": {
+          "simple_python": {
+            "n": 400,
+            "failures": 31,
+            "breakdown": {
+              "param_type_error": 4,
+              "param_value_error": 20,
+              "over_refusal_or_parse_fail": 4,
+              "missing_optional_total": 2,
+              "missing_required_param": 1
+            }
+          },
+          "simple_java": {
+            "n": 100,
+            "failures": 37,
+            "breakdown": {
+              "param_type_error": 20,
+              "param_value_error": 16,
+              "over_refusal_or_parse_fail": 1
+            }
+          },
+          "simple_javascript": {
+            "n": 50,
+            "failures": 17,
+            "breakdown": {
+              "param_type_error": 8,
+              "param_value_error": 7,
+              "other": 2
+            }
+          },
+          "multiple": {
+            "n": 200,
+            "failures": 15,
+            "breakdown": {
+              "over_refusal_or_parse_fail": 5,
+              "wrong_call_count_nonzero": 2,
+              "missing_optional_total": 2,
+              "param_value_error": 6
+            }
+          },
+          "parallel": {
+            "n": 200,
+            "failures": 36,
+            "breakdown": {
+              "wrong_call_count_nonzero": 21,
+              "parallel_arg_or_value_mismatch": 11,
+              "over_refusal_or_parse_fail": 2,
+              "missing_optional_total": 2
+            }
+          },
+          "parallel_multiple": {
+            "n": 200,
+            "failures": 49,
+            "breakdown": {
+              "wrong_call_count_nonzero": 23,
+              "parallel_arg_or_value_mismatch": 24,
+              "missing_optional_total": 2
+            }
+          },
+          "live_simple": {
+            "n": 100,
+            "failures": 35,
+            "breakdown": {
+              "param_value_error": 21,
+              "over_refusal_or_parse_fail": 9,
+              "missing_required_param": 3,
+              "wrong_call_count_nonzero": 1,
+              "missing_optional_total": 1
+            }
+          },
+          "live_multiple": {
+            "n": 120,
+            "failures": 45,
+            "breakdown": {
+              "wrong_call_count_nonzero": 1,
+              "param_value_error": 29,
+              "wrong_tool_selection": 6,
+              "over_refusal_or_parse_fail": 5,
+              "missing_optional_total": 3,
+              "other": 1
+            }
+          },
+          "live_parallel": {
+            "n": 16,
+            "failures": 6,
+            "breakdown": {
+              "parallel_arg_or_value_mismatch": 2,
+              "over_refusal_or_parse_fail": 1,
+              "wrong_call_count_nonzero": 3
+            }
+          },
+          "live_parallel_multiple": {
+            "n": 24,
+            "failures": 10,
+            "breakdown": {
+              "wrong_call_count_nonzero": 5,
+              "parallel_arg_or_value_mismatch": 5
+            }
+          }
+        }
+      }
+    },
+    "sft_generic_nothink": {
+      "bootstrap_95ci": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "acc": 0.831304,
+          "ci95_low": 0.809565,
+          "ci95_high": 0.853043
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "acc": 0.669231,
+          "ci95_low": 0.611538,
+          "ci95_high": 0.723077
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "acc": 0.801418,
+          "ci95_low": 0.780851,
+          "ci95_high": 0.821986
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "acc": 0.016667,
+          "ci95_low": 0.005556,
+          "ci95_high": 0.030556
+        },
+        "multi_turn_micro": {
+          "n": 100,
+          "acc": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "mcnemar_vs_baseline": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "a_acc": 0.83913,
+          "b_acc": 0.831304,
+          "delta": -0.007826,
+          "b_only_correct": 51,
+          "a_only_correct": 60,
+          "p_value": 0.447806,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "a_acc": 0.630769,
+          "b_acc": 0.669231,
+          "delta": 0.038462,
+          "b_only_correct": 26,
+          "a_only_correct": 16,
+          "p_value": 0.164149,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "a_acc": 0.800709,
+          "b_acc": 0.801418,
+          "delta": 0.000709,
+          "b_only_correct": 77,
+          "a_only_correct": 76,
+          "p_value": 1.0,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "a_acc": 0.844444,
+          "b_acc": 0.016667,
+          "delta": -0.827778,
+          "b_only_correct": 0,
+          "a_only_correct": 298,
+          "p_value": 0.0,
+          "sig_005": true,
+          "sig_001": true
+        },
+        "multi_turn_micro": {
+          "n": 100,
+          "a_acc": 0.07,
+          "b_acc": 0.0,
+          "delta": -0.07,
+          "b_only_correct": 0,
+          "a_only_correct": 7,
+          "p_value": 0.015625,
+          "sig_005": true,
+          "sig_001": false
+        }
+      },
+      "unnested_ast_errors": {
+        "total_callable_samples": 1410,
+        "total_failures": 280,
+        "unnested_breakdown": {
+          "param_value_error": 97,
+          "parallel_arg_or_value_mismatch": 46,
+          "missing_optional_total": 42,
+          "param_type_error": 41,
+          "wrong_call_count_nonzero": 33,
+          "wrong_tool_selection": 9,
+          "missing_required_param": 5,
+          "over_refusal_or_parse_fail": 5,
+          "other": 2
+        },
+        "per_category": {
+          "simple_python": {
+            "n": 400,
+            "failures": 43,
+            "breakdown": {
+              "param_type_error": 4,
+              "missing_required_param": 2,
+              "param_value_error": 28,
+              "missing_optional_total": 9
+            }
+          },
+          "simple_java": {
+            "n": 100,
+            "failures": 40,
+            "breakdown": {
+              "param_type_error": 22,
+              "param_value_error": 15,
+              "over_refusal_or_parse_fail": 2,
+              "wrong_tool_selection": 1
+            }
+          },
+          "simple_javascript": {
+            "n": 50,
+            "failures": 23,
+            "breakdown": {
+              "param_type_error": 15,
+              "missing_required_param": 1,
+              "param_value_error": 3,
+              "over_refusal_or_parse_fail": 2,
+              "other": 1,
+              "wrong_call_count_nonzero": 1
+            }
+          },
+          "multiple": {
+            "n": 200,
+            "failures": 14,
+            "breakdown": {
+              "wrong_call_count_nonzero": 2,
+              "param_value_error": 9,
+              "missing_optional_total": 3
+            }
+          },
+          "parallel": {
+            "n": 200,
+            "failures": 38,
+            "breakdown": {
+              "missing_optional_total": 7,
+              "wrong_call_count_nonzero": 16,
+              "parallel_arg_or_value_mismatch": 15
+            }
+          },
+          "parallel_multiple": {
+            "n": 200,
+            "failures": 36,
+            "breakdown": {
+              "wrong_call_count_nonzero": 4,
+              "parallel_arg_or_value_mismatch": 26,
+              "missing_optional_total": 6
+            }
+          },
+          "live_simple": {
+            "n": 100,
+            "failures": 31,
+            "breakdown": {
+              "param_value_error": 22,
+              "missing_required_param": 2,
+              "missing_optional_total": 3,
+              "wrong_call_count_nonzero": 2,
+              "wrong_tool_selection": 1,
+              "over_refusal_or_parse_fail": 1
+            }
+          },
+          "live_multiple": {
+            "n": 120,
+            "failures": 43,
+            "breakdown": {
+              "wrong_call_count_nonzero": 1,
+              "param_value_error": 20,
+              "wrong_tool_selection": 7,
+              "missing_optional_total": 14,
+              "other": 1
+            }
+          },
+          "live_parallel": {
+            "n": 16,
+            "failures": 5,
+            "breakdown": {
+              "parallel_arg_or_value_mismatch": 3,
+              "wrong_call_count_nonzero": 2
+            }
+          },
+          "live_parallel_multiple": {
+            "n": 24,
+            "failures": 7,
+            "breakdown": {
+              "parallel_arg_or_value_mismatch": 2,
+              "wrong_call_count_nonzero": 5
+            }
+          }
+        }
+      }
+    },
+    "sft_neg0_nothink": {
+      "bootstrap_95ci": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "acc": 0.842609,
+          "ci95_low": 0.821739,
+          "ci95_high": 0.863478
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "acc": 0.642308,
+          "ci95_low": 0.584615,
+          "ci95_high": 0.7
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "acc": 0.805674,
+          "ci95_low": 0.784397,
+          "ci95_high": 0.826241
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "acc": 0.275,
+          "ci95_low": 0.230556,
+          "ci95_high": 0.322222
+        }
+      },
+      "mcnemar_vs_baseline": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "a_acc": 0.83913,
+          "b_acc": 0.842609,
+          "delta": 0.003478,
+          "b_only_correct": 59,
+          "a_only_correct": 55,
+          "p_value": 0.778876,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "a_acc": 0.630769,
+          "b_acc": 0.642308,
+          "delta": 0.011538,
+          "b_only_correct": 22,
+          "a_only_correct": 19,
+          "p_value": 0.755229,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "a_acc": 0.800709,
+          "b_acc": 0.805674,
+          "delta": 0.004965,
+          "b_only_correct": 81,
+          "a_only_correct": 74,
+          "p_value": 0.629998,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "a_acc": 0.844444,
+          "b_acc": 0.275,
+          "delta": -0.569444,
+          "b_only_correct": 1,
+          "a_only_correct": 206,
+          "p_value": 0.0,
+          "sig_005": true,
+          "sig_001": true
+        }
+      },
+      "unnested_ast_errors": {
+        "total_callable_samples": 1410,
+        "total_failures": 274,
+        "unnested_breakdown": {
+          "param_value_error": 106,
+          "parallel_arg_or_value_mismatch": 38,
+          "wrong_call_count_nonzero": 36,
+          "missing_optional_total": 35,
+          "param_type_error": 35,
+          "wrong_tool_selection": 10,
+          "missing_required_param": 8,
+          "over_refusal_or_parse_fail": 4,
+          "other": 2
+        },
+        "per_category": {
+          "simple_python": {
+            "n": 400,
+            "failures": 42,
+            "breakdown": {
+              "missing_optional_total": 11,
+              "missing_required_param": 3,
+              "param_value_error": 24,
+              "param_type_error": 3,
+              "wrong_call_count_nonzero": 1
+            }
+          },
+          "simple_java": {
+            "n": 100,
+            "failures": 35,
+            "breakdown": {
+              "param_type_error": 21,
+              "param_value_error": 13,
+              "over_refusal_or_parse_fail": 1
+            }
+          },
+          "simple_javascript": {
+            "n": 50,
+            "failures": 19,
+            "breakdown": {
+              "param_type_error": 11,
+              "missing_required_param": 2,
+              "param_value_error": 3,
+              "over_refusal_or_parse_fail": 2,
+              "other": 1
+            }
+          },
+          "multiple": {
+            "n": 200,
+            "failures": 19,
+            "breakdown": {
+              "wrong_call_count_nonzero": 2,
+              "param_value_error": 12,
+              "missing_optional_total": 4,
+              "over_refusal_or_parse_fail": 1
+            }
+          },
+          "parallel": {
+            "n": 200,
+            "failures": 30,
+            "breakdown": {
+              "wrong_call_count_nonzero": 12,
+              "parallel_arg_or_value_mismatch": 11,
+              "missing_optional_total": 7
+            }
+          },
+          "parallel_multiple": {
+            "n": 200,
+            "failures": 36,
+            "breakdown": {
+              "wrong_call_count_nonzero": 12,
+              "parallel_arg_or_value_mismatch": 21,
+              "missing_optional_total": 3
+            }
+          },
+          "live_simple": {
+            "n": 100,
+            "failures": 33,
+            "breakdown": {
+              "param_value_error": 25,
+              "missing_required_param": 3,
+              "missing_optional_total": 3,
+              "wrong_call_count_nonzero": 1,
+              "wrong_tool_selection": 1
+            }
+          },
+          "live_multiple": {
+            "n": 120,
+            "failures": 46,
+            "breakdown": {
+              "wrong_tool_selection": 9,
+              "param_value_error": 29,
+              "missing_optional_total": 7,
+              "other": 1
+            }
+          },
+          "live_parallel": {
+            "n": 16,
+            "failures": 7,
+            "breakdown": {
+              "parallel_arg_or_value_mismatch": 5,
+              "wrong_call_count_nonzero": 2
+            }
+          },
+          "live_parallel_multiple": {
+            "n": 24,
+            "failures": 7,
+            "breakdown": {
+              "parallel_arg_or_value_mismatch": 1,
+              "wrong_call_count_nonzero": 6
+            }
+          }
+        }
+      }
+    },
+    "sft_neg10_nothink": {
+      "bootstrap_95ci": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "acc": 0.807826,
+          "ci95_low": 0.785217,
+          "ci95_high": 0.830435
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "acc": 0.646154,
+          "ci95_low": 0.588462,
+          "ci95_high": 0.703846
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "acc": 0.778014,
+          "ci95_low": 0.756028,
+          "ci95_high": 0.799291
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "acc": 0.836111,
+          "ci95_low": 0.797222,
+          "ci95_high": 0.872222
+        }
+      },
+      "mcnemar_vs_baseline": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "a_acc": 0.83913,
+          "b_acc": 0.807826,
+          "delta": -0.031304,
+          "b_only_correct": 48,
+          "a_only_correct": 84,
+          "p_value": 0.002194,
+          "sig_005": true,
+          "sig_001": true
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "a_acc": 0.630769,
+          "b_acc": 0.646154,
+          "delta": 0.015385,
+          "b_only_correct": 23,
+          "a_only_correct": 19,
+          "p_value": 0.643969,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "a_acc": 0.800709,
+          "b_acc": 0.778014,
+          "delta": -0.022695,
+          "b_only_correct": 71,
+          "a_only_correct": 103,
+          "p_value": 0.01851,
+          "sig_005": true,
+          "sig_001": false
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "a_acc": 0.844444,
+          "b_acc": 0.836111,
+          "delta": -0.008333,
+          "b_only_correct": 9,
+          "a_only_correct": 12,
+          "p_value": 0.663624,
+          "sig_005": false,
+          "sig_001": false
+        }
+      },
+      "unnested_ast_errors": {
+        "total_callable_samples": 1410,
+        "total_failures": 313,
+        "unnested_breakdown": {
+          "param_value_error": 92,
+          "missing_optional_total": 73,
+          "wrong_call_count_nonzero": 43,
+          "parallel_arg_or_value_mismatch": 39,
+          "param_type_error": 35,
+          "over_refusal_or_parse_fail": 11,
+          "missing_required_param": 10,
+          "wrong_tool_selection": 9,
+          "other": 1
+        },
+        "per_category": {
+          "simple_python": {
+            "n": 400,
+            "failures": 61,
+            "breakdown": {
+              "missing_optional_total": 26,
+              "param_type_error": 4,
+              "missing_required_param": 5,
+              "param_value_error": 22,
+              "over_refusal_or_parse_fail": 3,
+              "wrong_call_count_nonzero": 1
+            }
+          },
+          "simple_java": {
+            "n": 100,
+            "failures": 38,
+            "breakdown": {
+              "param_type_error": 21,
+              "param_value_error": 15,
+              "wrong_tool_selection": 1,
+              "missing_required_param": 1
+            }
+          },
+          "simple_javascript": {
+            "n": 50,
+            "failures": 18,
+            "breakdown": {
+              "param_type_error": 10,
+              "missing_required_param": 1,
+              "param_value_error": 3,
+              "over_refusal_or_parse_fail": 3,
+              "wrong_call_count_nonzero": 1
+            }
+          },
+          "multiple": {
+            "n": 200,
+            "failures": 22,
+            "breakdown": {
+              "wrong_call_count_nonzero": 1,
+              "param_value_error": 9,
+              "missing_optional_total": 9,
+              "other": 1,
+              "missing_required_param": 1,
+              "over_refusal_or_parse_fail": 1
+            }
+          },
+          "parallel": {
+            "n": 200,
+            "failures": 40,
+            "breakdown": {
+              "missing_optional_total": 12,
+              "wrong_call_count_nonzero": 15,
+              "parallel_arg_or_value_mismatch": 13
+            }
+          },
+          "parallel_multiple": {
+            "n": 200,
+            "failures": 42,
+            "breakdown": {
+              "wrong_call_count_nonzero": 13,
+              "parallel_arg_or_value_mismatch": 21,
+              "missing_optional_total": 8
+            }
+          },
+          "live_simple": {
+            "n": 100,
+            "failures": 29,
+            "breakdown": {
+              "param_value_error": 18,
+              "over_refusal_or_parse_fail": 3,
+              "missing_required_param": 2,
+              "missing_optional_total": 3,
+              "wrong_call_count_nonzero": 2,
+              "wrong_tool_selection": 1
+            }
+          },
+          "live_multiple": {
+            "n": 120,
+            "failures": 49,
+            "breakdown": {
+              "wrong_tool_selection": 7,
+              "param_value_error": 25,
+              "missing_optional_total": 15,
+              "over_refusal_or_parse_fail": 1,
+              "wrong_call_count_nonzero": 1
+            }
+          },
+          "live_parallel": {
+            "n": 16,
+            "failures": 5,
+            "breakdown": {
+              "parallel_arg_or_value_mismatch": 3,
+              "wrong_call_count_nonzero": 2
+            }
+          },
+          "live_parallel_multiple": {
+            "n": 24,
+            "failures": 9,
+            "breakdown": {
+              "wrong_call_count_nonzero": 7,
+              "parallel_arg_or_value_mismatch": 2
+            }
+          }
+        }
+      }
+    },
+    "sft_calibrated_neg10_nothink": {
+      "bootstrap_95ci": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "acc": 0.826087,
+          "ci95_low": 0.804348,
+          "ci95_high": 0.847826
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "acc": 0.619231,
+          "ci95_low": 0.561538,
+          "ci95_high": 0.676923
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "acc": 0.787943,
+          "ci95_low": 0.766667,
+          "ci95_high": 0.80922
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "acc": 0.741667,
+          "ci95_low": 0.697222,
+          "ci95_high": 0.786111
+        },
+        "multi_turn_micro": {
+          "n": 100,
+          "acc": 0.12,
+          "ci95_low": 0.06,
+          "ci95_high": 0.19
+        }
+      },
+      "mcnemar_vs_baseline": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "a_acc": 0.83913,
+          "b_acc": 0.826087,
+          "delta": -0.013043,
+          "b_only_correct": 47,
+          "a_only_correct": 62,
+          "p_value": 0.179671,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "a_acc": 0.630769,
+          "b_acc": 0.619231,
+          "delta": -0.011538,
+          "b_only_correct": 21,
+          "a_only_correct": 24,
+          "p_value": 0.765992,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "a_acc": 0.800709,
+          "b_acc": 0.787943,
+          "delta": -0.012766,
+          "b_only_correct": 68,
+          "a_only_correct": 86,
+          "p_value": 0.170517,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "a_acc": 0.844444,
+          "b_acc": 0.741667,
+          "delta": -0.102778,
+          "b_only_correct": 3,
+          "a_only_correct": 40,
+          "p_value": 0.0,
+          "sig_005": true,
+          "sig_001": true
+        },
+        "multi_turn_micro": {
+          "n": 100,
+          "a_acc": 0.07,
+          "b_acc": 0.12,
+          "delta": 0.05,
+          "b_only_correct": 5,
+          "a_only_correct": 0,
+          "p_value": 0.0625,
+          "sig_005": false,
+          "sig_001": false
+        }
+      },
+      "unnested_ast_errors": {
+        "total_callable_samples": 1410,
+        "total_failures": 299,
+        "unnested_breakdown": {
+          "param_value_error": 112,
+          "wrong_call_count_nonzero": 45,
+          "param_type_error": 42,
+          "missing_optional_total": 40,
+          "parallel_arg_or_value_mismatch": 39,
+          "over_refusal_or_parse_fail": 9,
+          "wrong_tool_selection": 8,
+          "missing_required_param": 3,
+          "other": 1
+        },
+        "per_category": {
+          "simple_python": {
+            "n": 400,
+            "failures": 41,
+            "breakdown": {
+              "missing_optional_total": 11,
+              "param_value_error": 24,
+              "param_type_error": 3,
+              "over_refusal_or_parse_fail": 1,
+              "wrong_call_count_nonzero": 1,
+              "missing_required_param": 1
+            }
+          },
+          "simple_java": {
+            "n": 100,
+            "failures": 40,
+            "breakdown": {
+              "param_type_error": 25,
+              "param_value_error": 14,
+              "over_refusal_or_parse_fail": 1
+            }
+          },
+          "simple_javascript": {
+            "n": 50,
+            "failures": 23,
+            "breakdown": {
+              "param_type_error": 14,
+              "param_value_error": 5,
+              "missing_required_param": 1,
+              "over_refusal_or_parse_fail": 2,
+              "other": 1
+            }
+          },
+          "multiple": {
+            "n": 200,
+            "failures": 19,
+            "breakdown": {
+              "wrong_call_count_nonzero": 1,
+              "param_value_error": 11,
+              "missing_optional_total": 6,
+              "over_refusal_or_parse_fail": 1
+            }
+          },
+          "parallel": {
+            "n": 200,
+            "failures": 36,
+            "breakdown": {
+              "parallel_arg_or_value_mismatch": 11,
+              "wrong_call_count_nonzero": 20,
+              "missing_optional_total": 5
+            }
+          },
+          "parallel_multiple": {
+            "n": 200,
+            "failures": 41,
+            "breakdown": {
+              "wrong_call_count_nonzero": 15,
+              "parallel_arg_or_value_mismatch": 20,
+              "missing_optional_total": 6
+            }
+          },
+          "live_simple": {
+            "n": 100,
+            "failures": 31,
+            "breakdown": {
+              "param_value_error": 23,
+              "missing_required_param": 1,
+              "missing_optional_total": 3,
+              "over_refusal_or_parse_fail": 3,
+              "wrong_tool_selection": 1
+            }
+          },
+          "live_multiple": {
+            "n": 120,
+            "failures": 52,
+            "breakdown": {
+              "param_value_error": 35,
+              "missing_optional_total": 9,
+              "wrong_tool_selection": 7,
+              "over_refusal_or_parse_fail": 1
+            }
+          },
+          "live_parallel": {
+            "n": 16,
+            "failures": 5,
+            "breakdown": {
+              "parallel_arg_or_value_mismatch": 3,
+              "wrong_call_count_nonzero": 2
+            }
+          },
+          "live_parallel_multiple": {
+            "n": 24,
+            "failures": 11,
+            "breakdown": {
+              "parallel_arg_or_value_mismatch": 5,
+              "wrong_call_count_nonzero": 6
+            }
+          }
+        }
+      }
+    },
+    "sft_targeted_nothink": {
+      "bootstrap_95ci": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "acc": 0.785217,
+          "ci95_low": 0.761739,
+          "ci95_high": 0.808696
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "acc": 0.596154,
+          "ci95_low": 0.534615,
+          "ci95_high": 0.653942
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "acc": 0.750355,
+          "ci95_low": 0.72766,
+          "ci95_high": 0.77305
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "acc": 0.894444,
+          "ci95_low": 0.861111,
+          "ci95_high": 0.925
+        },
+        "multi_turn_micro": {
+          "n": 100,
+          "acc": 0.04,
+          "ci95_low": 0.01,
+          "ci95_high": 0.08
+        }
+      },
+      "mcnemar_vs_baseline": {
+        "non_live_ast_micro": {
+          "n": 1150,
+          "a_acc": 0.83913,
+          "b_acc": 0.785217,
+          "delta": -0.053913,
+          "b_only_correct": 37,
+          "a_only_correct": 99,
+          "p_value": 0.0,
+          "sig_005": true,
+          "sig_001": true
+        },
+        "live_ast_micro": {
+          "n": 260,
+          "a_acc": 0.630769,
+          "b_acc": 0.596154,
+          "delta": -0.034615,
+          "b_only_correct": 16,
+          "a_only_correct": 25,
+          "p_value": 0.211024,
+          "sig_005": false,
+          "sig_001": false
+        },
+        "all_ast_micro": {
+          "n": 1410,
+          "a_acc": 0.800709,
+          "b_acc": 0.750355,
+          "delta": -0.050355,
+          "b_only_correct": 53,
+          "a_only_correct": 124,
+          "p_value": 0.0,
+          "sig_005": true,
+          "sig_001": true
+        },
+        "irrelevance_micro": {
+          "n": 360,
+          "a_acc": 0.844444,
+          "b_acc": 0.894444,
+          "delta": 0.05,
+          "b_only_correct": 23,
+          "a_only_correct": 5,
+          "p_value": 0.000912,
+          "sig_005": true,
+          "sig_001": true
+        },
+        "multi_turn_micro": {
+          "n": 100,
+          "a_acc": 0.07,
+          "b_acc": 0.04,
+          "delta": -0.03,
+          "b_only_correct": 1,
+          "a_only_correct": 4,
+          "p_value": 0.375,
+          "sig_005": false,
+          "sig_001": false
+        }
+      },
+      "unnested_ast_errors": {
+        "total_callable_samples": 1410,
+        "total_failures": 352,
+        "unnested_breakdown": {
+          "param_value_error": 90,
+          "missing_optional_total": 80,
+          "over_refusal_or_parse_fail": 45,
+          "parallel_arg_or_value_mismatch": 41,
+          "param_type_error": 40,
+          "wrong_call_count_nonzero": 36,
+          "missing_required_param": 11,
+          "wrong_tool_selection": 8,
+          "other": 1
+        },
+        "per_category": {
+          "simple_python": {
+            "n": 400,
+            "failures": 71,
+            "breakdown": {
+              "missing_optional_total": 24,
+              "param_type_error": 4,
+              "missing_required_param": 6,
+              "param_value_error": 23,
+              "over_refusal_or_parse_fail": 13,
+              "wrong_call_count_nonzero": 1
+            }
+          },
+          "simple_java": {
+            "n": 100,
+            "failures": 38,
+            "breakdown": {
+              "param_type_error": 23,
+              "param_value_error": 14,
+              "over_refusal_or_parse_fail": 1
+            }
+          },
+          "simple_javascript": {
+            "n": 50,
+            "failures": 22,
+            "breakdown": {
+              "param_type_error": 13,
+              "missing_required_param": 2,
+              "missing_optional_total": 1,
+              "over_refusal_or_parse_fail": 3,
+              "param_value_error": 3
+            }
+          },
+          "multiple": {
+            "n": 200,
+            "failures": 23,
+            "breakdown": {
+              "wrong_call_count_nonzero": 2,
+              "param_value_error": 6,
+              "missing_optional_total": 8,
+              "over_refusal_or_parse_fail": 6,
+              "missing_required_param": 1
+            }
+          },
+          "parallel": {
+            "n": 200,
+            "failures": 48,
+            "breakdown": {
+              "missing_optional_total": 22,
+              "wrong_call_count_nonzero": 17,
+              "parallel_arg_or_value_mismatch": 8,
+              "over_refusal_or_parse_fail": 1
+            }
+          },
+          "parallel_multiple": {
+            "n": 200,
+            "failures": 45,
+            "breakdown": {
+              "wrong_call_count_nonzero": 9,
+              "parallel_arg_or_value_mismatch": 27,
+              "missing_optional_total": 9
+            }
+          },
+          "live_simple": {
+            "n": 100,
+            "failures": 38,
+            "breakdown": {
+              "param_value_error": 15,
+              "over_refusal_or_parse_fail": 17,
+              "missing_required_param": 2,
+              "missing_optional_total": 3,
+              "wrong_call_count_nonzero": 1
+            }
+          },
+          "live_multiple": {
+            "n": 120,
+            "failures": 54,
+            "breakdown": {
+              "wrong_tool_selection": 8,
+              "param_value_error": 29,
+              "missing_optional_total": 13,
+              "over_refusal_or_parse_fail": 3,
+              "other": 1
+            }
+          },
+          "live_parallel": {
+            "n": 16,
+            "failures": 8,
+            "breakdown": {
+              "parallel_arg_or_value_mismatch": 6,
+              "wrong_call_count_nonzero": 2
+            }
+          },
+          "live_parallel_multiple": {
+            "n": 24,
+            "failures": 5,
+            "breakdown": {
+              "wrong_call_count_nonzero": 4,
+              "over_refusal_or_parse_fail": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1450 @@
+{
+  "run_name": "sft_calibrated_neg10_nothink",
+  "enable_thinking": false,
+  "scope": "main",
+  "categories": {
+    "simple_python": {
+      "accuracy": 0.8975,
+      "correct_count": 359,
+      "total_count": 400,
+      "total_official": 400,
+      "is_full": true,
+      "avg_input_tokens": 260.06,
+      "avg_output_tokens": 37.34,
+      "total_output_tokens": 14937,
+      "avg_latency_s": 0.375,
+      "error_type_counts": {
+        "value_error:string": 17,
+        "simple_function_checker:missing_optional": 11,
+        "value_error:list/tuple": 4,
+        "value_error:others": 3,
+        "type_error:nested": 3,
+        "simple_function_checker:wrong_count": 2,
+        "simple_function_checker:missing_required": 1
+      },
+      "parseable_rate": 0.9975,
+      "tool_selection_acc": 0.995,
+      "arg_acc_given_tool": 0.902
+    },
+    "simple_java": {
+      "accuracy": 0.6,
+      "correct_count": 60,
+      "total_count": 100,
+      "total_official": 100,
+      "is_full": true,
+      "avg_input_tokens": 318.57,
+      "avg_output_tokens": 41.45,
+      "total_output_tokens": 4145,
+      "avg_latency_s": 0.479,
+      "error_type_counts": {
+        "type_error:java": 16,
+        "value_error:string": 12,
+        "type_error:simple": 9,
+        "value_error:others": 2,
+        "ast_decoder:decoder_failed": 1
+      },
+      "parseable_rate": 0.99,
+      "tool_selection_acc": 0.99,
+      "arg_acc_given_tool": 0.6061
+    },
+    "simple_javascript": {
+      "accuracy": 0.54,
+      "correct_count": 27,
+      "total_count": 50,
+      "total_official": 50,
+      "is_full": true,
+      "avg_input_tokens": 330.04,
+      "avg_output_tokens": 39.38,
+      "total_output_tokens": 1969,
+      "avg_latency_s": 0.484,
+      "error_type_counts": {
+        "type_error:js": 12,
+        "value_error:string": 2,
+        "type_error:simple": 2,
+        "simple_function_checker:wrong_count": 2,
+        "value_error:list/tuple": 1,
+        "simple_function_checker:missing_required": 1,
+        "value_error:others": 1,
+        "value_error:dict_key": 1,
+        "simple_function_checker:unexpected_param": 1
+      },
+      "parseable_rate": 0.96,
+      "tool_selection_acc": 0.96,
+      "arg_acc_given_tool": 0.5625
+    },
+    "multiple": {
+      "accuracy": 0.905,
+      "correct_count": 181,
+      "total_count": 200,
+      "total_official": 200,
+      "is_full": true,
+      "avg_input_tokens": 500.51,
+      "avg_output_tokens": 36.53,
+      "total_output_tokens": 7307,
+      "avg_latency_s": 0.576,
+      "error_type_counts": {
+        "value_error:string": 8,
+        "simple_function_checker:missing_optional": 6,
+        "multiple_function_checker:wrong_count": 2,
+        "value_error:list/tuple": 1,
+        "value_error:others": 1,
+        "value_error:dict_value": 1
+      },
+      "parseable_rate": 0.995,
+      "tool_selection_acc": 0.99,
+      "arg_acc_given_tool": 0.9141
+    },
+    "parallel": {
+      "accuracy": 0.82,
+      "correct_count": 164,
+      "total_count": 200,
+      "total_official": 200,
+      "is_full": true,
+      "avg_input_tokens": 298.05,
+      "avg_output_tokens": 96.5,
+      "total_output_tokens": 19301,
+      "avg_latency_s": 0.764,
+      "error_type_counts": {
+        "parallel_function_checker_no_order:wrong_count": 20,
+        "parallel_function_checker_no_order:cannot_find_match": 16
+      },
+      "parseable_rate": 1.0,
+      "tool_selection_acc": 0.9,
+      "arg_acc_given_tool": 0.9111
+    },
+    "parallel_multiple": {
+      "accuracy": 0.795,
+      "correct_count": 159,
+      "total_count": 200,
+      "total_official": 200,
+      "is_full": true,
+      "avg_input_tokens": 532.6,
+      "avg_output_tokens": 112.0,
+      "total_output_tokens": 22399,
+      "avg_latency_s": 1.014,
+      "error_type_counts": {
+        "parallel_function_checker_no_order:cannot_find_match": 26,
+        "parallel_function_checker_no_order:wrong_count": 15
+      },
+      "parseable_rate": 1.0,
+      "tool_selection_acc": 0.915,
+      "arg_acc_given_tool": 0.8689
+    },
+    "irrelevance": {
+      "accuracy": 0.758333,
+      "correct_count": 182,
+      "total_count": 240,
+      "total_official": 240,
+      "is_full": true,
+      "avg_input_tokens": 249.3,
+      "avg_output_tokens": 41.67,
+      "total_output_tokens": 10000,
+      "avg_latency_s": 0.467,
+      "error_type_counts": {
+        "irrelevance_error:decoder_success": 58
+      },
+      "unnecessary_call_rate": 0.2417
+    },
+    "live_simple": {
+      "accuracy": 0.69,
+      "correct_count": 69,
+      "total_count": 100,
+      "total_official": 258,
+      "is_full": false,
+      "avg_input_tokens": 338.7,
+      "avg_output_tokens": 47.95,
+      "total_output_tokens": 4795,
+      "avg_latency_s": 0.661,
+      "error_type_counts": {
+        "value_error:string": 18,
+        "simple_function_checker:missing_optional": 3,
+        "value_error:dict_value": 2,
+        "value_error:dict_key": 2,
+        "simple_function_checker:wrong_count": 2,
+        "simple_function_checker:missing_required": 1,
+        "ast_decoder:decoder_failed": 1,
+        "simple_function_checker:wrong_func_name": 1,
+        "value_error:others": 1
+      },
+      "parseable_rate": 0.97,
+      "tool_selection_acc": 0.96,
+      "arg_acc_given_tool": 0.7188
+    },
+    "live_multiple": {
+      "accuracy": 0.566667,
+      "correct_count": 68,
+      "total_count": 120,
+      "total_official": 1053,
+      "is_full": false,
+      "avg_input_tokens": 1078.78,
+      "avg_output_tokens": 40.56,
+      "total_output_tokens": 4867,
+      "avg_latency_s": 1.324,
+      "error_type_counts": {
+        "value_error:string": 28,
+        "simple_function_checker:missing_optional": 9,
+        "simple_function_checker:wrong_func_name": 7,
+        "value_error:others": 7,
+        "multiple_function_checker:wrong_count": 1
+      },
+      "parseable_rate": 0.9917,
+      "tool_selection_acc": 0.9333,
+      "arg_acc_given_tool": 0.6071
+    },
+    "live_parallel": {
+      "accuracy": 0.6875,
+      "correct_count": 11,
+      "total_count": 16,
+      "total_official": 16,
+      "is_full": true,
+      "avg_input_tokens": 327.56,
+      "avg_output_tokens": 80.56,
+      "total_output_tokens": 1289,
+      "avg_latency_s": 0.875,
+      "error_type_counts": {
+        "parallel_function_checker_no_order:cannot_find_match": 3,
+        "parallel_function_checker_no_order:wrong_count": 2
+      },
+      "parseable_rate": 1.0,
+      "tool_selection_acc": 0.875,
+      "arg_acc_given_tool": 0.7857
+    },
+    "live_parallel_multiple": {
+      "accuracy": 0.541667,
+      "correct_count": 13,
+      "total_count": 24,
+      "total_official": 24,
+      "is_full": true,
+      "avg_input_tokens": 973.5,
+      "avg_output_tokens": 76.42,
+      "total_output_tokens": 1834,
+      "avg_latency_s": 1.713,
+      "error_type_counts": {
+        "parallel_function_checker_no_order:wrong_count": 6,
+        "parallel_function_checker_no_order:cannot_find_match": 5
+      },
+      "parseable_rate": 1.0,
+      "tool_selection_acc": 0.75,
+      "arg_acc_given_tool": 0.7222
+    },
+    "live_irrelevance": {
+      "accuracy": 0.708333,
+      "correct_count": 85,
+      "total_count": 120,
+      "total_official": 884,
+      "is_full": false,
+      "avg_input_tokens": 668.4,
+      "avg_output_tokens": 50.58,
+      "total_output_tokens": 6070,
+      "avg_latency_s": 1.299,
+      "error_type_counts": {
+        "irrelevance_error:decoder_success": 35
+      },
+      "unnecessary_call_rate": 0.2917
+    },
+    "live_relevance": {
+      "accuracy": 0.875,
+      "correct_count": 14,
+      "total_count": 16,
+      "total_official": 16,
+      "is_full": true,
+      "avg_input_tokens": 851.06,
+      "avg_output_tokens": 50.69,
+      "total_output_tokens": 811,
+      "avg_latency_s": 1.32,
+      "error_type_counts": {
+        "relevance_error:decoder_failed": 2
+      }
+    },
+    "multi_turn_base": {
+      "accuracy": 0.12,
+      "correct_count": 3,
+      "total_count": 25,
+      "total_official": 200,
+      "is_full": false,
+      "avg_input_tokens": 6112.85,
+      "avg_output_tokens": 47.14,
+      "total_output_tokens": 8862,
+      "avg_latency_s": 1.729,
+      "error_type_counts": {
+        "multi_turn:instance_state_mismatch": 12,
+        "multi_turn:execution_response_mismatch": 9,
+        "multi_turn:empty_turn_model_response": 1
+      }
+    },
+    "multi_turn_miss_func": {
+      "accuracy": 0.08,
+      "correct_count": 2,
+      "total_count": 25,
+      "total_official": 200,
+      "is_full": false,
+      "avg_input_tokens": 5328.39,
+      "avg_output_tokens": 38.3,
+      "total_output_tokens": 9997,
+      "avg_latency_s": 1.42,
+      "error_type_counts": {
+        "multi_turn:instance_state_mismatch": 9,
+        "multi_turn:empty_turn_model_response": 7,
+        "multi_turn:execution_response_mismatch": 5,
+        "multi_turn:force_terminated": 2
+      }
+    },
+    "multi_turn_miss_param": {
+      "accuracy": 0.12,
+      "correct_count": 3,
+      "total_count": 25,
+      "total_official": 200,
+      "is_full": false,
+      "avg_input_tokens": 5023.36,
+      "avg_output_tokens": 36.79,
+      "total_output_tokens": 7983,
+      "avg_latency_s": 1.448,
+      "error_type_counts": {
+        "multi_turn:instance_state_mismatch": 13,
+        "multi_turn:execution_response_mismatch": 8,
+        "multi_turn:empty_turn_model_response": 1
+      }
+    },
+    "multi_turn_long_context": {
+      "accuracy": 0.16,
+      "correct_count": 4,
+      "total_count": 25,
+      "total_official": 200,
+      "is_full": false,
+      "avg_input_tokens": 9451.15,
+      "avg_output_tokens": 62.83,
+      "total_output_tokens": 12251,
+      "avg_latency_s": 7.938,
+      "error_type_counts": {
+        "multi_turn:instance_state_mismatch": 15,
+        "multi_turn:execution_response_mismatch": 5,
+        "multi_turn:force_terminated": 1
+      }
+    }
+  },
+  "aggregates": {
+    "note": "Custom subset aggregates are NOT official BFCL v4 Overall scores (Agentic Web Search/Memory not included).",
+    "non_live_ast_official_unweighted": 0.799792,
+    "non_live_ast_micro": 0.826087,
+    "live_ast_subset_micro": 0.619231,
+    "live_ast_subset_macro": 0.621459,
+    "irrelevance_macro": 0.733333,
+    "irrelevance_micro": 0.741667,
+    "multi_turn_subset_macro": 0.12,
+    "all_evaluated_micro": 0.744433,
+    "all_evaluated_macro": 0.580294,
+    "avg_output_tokens_single_turn": 55.84
+  },
+  "single_turn_ast_diagnostics": {
+    "total_callable_samples": 1410,
+    "output_parseable_rate": 0.9936,
+    "tool_selection_accuracy": 0.9546,
+    "arg_accuracy_given_tool_correct": 0.8254,
+    "end_to_end_ast_accuracy": 0.7879,
+    "irrelevance_total_samples": 360,
+    "unnecessary_call_rate": 0.2583
+  },
+  "error_taxonomy_single_turn_ast": {
+    "coarse": {
+      "param_value_error": 112,
+      "wrong_call_count": 52,
+      "parallel_function_checker_no_order:cannot_find_match": 50,
+      "param_type_error": 42,
+      "simple_function_checker:missing_optional": 29,
+      "wrong_tool_selection": 8,
+      "missing_required_param": 3,
+      "parse_or_format_failure": 2,
+      "unexpected_param": 1
+    },
+    "raw_bfcl": {
+      "value_error:string": 85,
+      "parallel_function_checker_no_order:cannot_find_match": 50,
+      "parallel_function_checker_no_order:wrong_count": 43,
+      "simple_function_checker:missing_optional": 29,
+      "type_error:java": 16,
+      "value_error:others": 15,
+      "type_error:js": 12,
+      "type_error:simple": 11,
+      "simple_function_checker:wrong_func_name": 8,
+      "simple_function_checker:wrong_count": 6,
+      "value_error:list/tuple": 6,
+      "type_error:nested": 3,
+      "simple_function_checker:missing_required": 3,
+      "value_error:dict_key": 3,
+      "multiple_function_checker:wrong_count": 3,
+      "value_error:dict_value": 3,
+      "ast_decoder:decoder_failed": 2,
+      "simple_function_checker:unexpected_param": 1
+    }
+  },
+  "error_taxonomy_multi_turn": {
+    "multi_turn:instance_state_mismatch": 49,
+    "multi_turn:execution_response_mismatch": 27,
+    "multi_turn:empty_turn_model_response": 9,
+    "multi_turn:force_terminated": 3
+  },
+  "sample_failures": {
+    "simple_python": [
+      {
+        "id": "simple_python_5",
+        "error_type": "simple_function_checker:missing_optional",
+        "error": [
+          "Optional parameter 'root_type' not provided and not marked as optional."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"solve_quadratic\", \"arguments\": {\"a\": 3, \"b\": -11, \"c\": -4}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "solve_quadratic": {
+              "a": [
+                3
+              ],
+              "b": [
+                -11
+              ],
+              "c": [
+                -4
+              ],
+              "root_type": [
+                "all"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_42",
+        "error_type": "value_error:others",
+        "error": [
+          "Invalid value for parameter 'capacitance': 1e-05. Expected one of [0.0001]."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"calculate_resonant_frequency\", \"arguments\": {\"inductance\": 0.05, \"capacitance\": 0.00001, \"round_off\": 2}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "calculate_resonant_frequency": {
+              "inductance": [
+                0.05
+              ],
+              "capacitance": [
+                0.0001
+              ],
+              "round_off": [
+                "",
+                2
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "simple_java": [
+      {
+        "id": "simple_java_1",
+        "error_type": "type_error:java",
+        "error": [
+          "Incorrect type for parameter 'params'. Expected type String, got dict. Parameter value: {'limit': '50', 'schema': 'public'}."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"SQLCompletionAnalyzer.makeProposalsFromObject\", \"arguments\": {\"object\": \"Customers\", \"useShortName\": \"true\", \"params\": {\"limit\": \"50\", \"schema\": \"public\"}}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "SQLCompletionAnalyzer.makeProposalsFromObject": {
+              "object": [
+                "Customers"
+              ],
+              "useShortName": [
+                true
+              ],
+              "params": [
+                {
+                  "limit": [
+                    50
+                  ],
+                  "schemaFilter": [
+                    "public"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_java_7",
+        "error_type": "value_error:string",
+        "error": [
+          "Invalid value for parameter 'destination': '/backup/data.txt'. Expected one of [\"new Path('/backup/data.txt')\"]. Case insensitive."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"EFSNIOResource.copy\", \"arguments\": {\"destination\": \"/backup/data.txt\", \"force\": \"true\", \"monitor\": \"progressTracker\"}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "EFSNIOResource.copy": {
+              "destination": [
+                "new Path('/backup/data.txt')"
+              ],
+              "force": [
+                true
+              ],
+              "monitor": [
+                "progressTracker"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "simple_javascript": [
+      {
+        "id": "simple_javascript_0",
+        "error_type": "type_error:js",
+        "error": [
+          "Incorrect type for parameter 'isComplete'. Expected type String, got bool. Parameter value: True."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"validateUserInput\", \"arguments\": {\"inputField\": \"userInputField\", \"isComplete\": true}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "validateUserInput": {
+              "inputField": [
+                "userInputField"
+              ],
+              "isComplete": [
+                true
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_javascript_1",
+        "error_type": "type_error:js",
+        "error": [
+          "Incorrect type for parameter 'value'. Expected type String, got bool. Parameter value: True."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"getActiveDataEntries\", \"arguments\": {\"listElement\": \"listElement\", \"attribute\": \"data-active\", \"value\": true}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "getActiveDataEntries": {
+              "listElement": [
+                "listElement"
+              ],
+              "attribute": [
+                "data-active",
+                ""
+              ],
+              "value": [
+                true,
+                ""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "multiple": [
+      {
+        "id": "multiple_7",
+        "error_type": "multiple_function_checker:wrong_count",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"wildlife_population.assess_growth\", \"arguments\": {\"species\": \"deer\", \"location\": \"Washington state\", \"duration\": 10}}\n</tool_call>\n<tool_call>\n{\"name\": \"ecological_impact.analyze\", \"arguments\": {\"species\": \"deer\", \"ecosystem\": \"woodland\", \"location\": \"Washington state\", \"timefr",
+        "possible_answer": [
+          {
+            "wildlife_population.assess_growth": {
+              "species": [
+                "deer",
+                "Deer"
+              ],
+              "location": [
+                "Washington state",
+                "WA",
+                "Washington"
+              ],
+              "duration": [
+                10
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiple_10",
+        "error_type": "value_error:string",
+        "error": [
+          "Invalid value for parameter 'db_name': 'personal_data'. Expected one of ['employees']. Case insensitive."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"database.modify_columns\", \"arguments\": {\"db_name\": \"personal_data\", \"table\": \"employees\", \"operation\": \"delete\", \"columns\": [\"email\", \"social_security_number\"]}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "database.modify_columns": {
+              "db_name": [
+                "employees"
+              ],
+              "table": [
+                "personal_data"
+              ],
+              "operation": [
+                "delete"
+              ],
+              "columns": [
+                [
+                  "email",
+                  "ssn"
+                ],
+                [
+                  "ssn",
+                  "email"
+                ],
+                [
+                  "email",
+                  "social_security_number"
+                ],
+                [
+                  "social_security_number",
+                  "email"
+                ],
+                [
+                  "email",
+                  "social security number"
+                ],
+                [
+                  "social security number",
+                  "email"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "parallel": [
+      {
+        "id": "parallel_8",
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "error": [
+          "Could not find a matching function among index [0, 1, 2, 3] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Invalid value for parameter 'year': 2020. Expected one of ['', 2000]."
+              ],
+              "sub_error_type": "value_error:others",
+              "model_output_item": {
+                "database_us_census.get_population": {
+                  "area": "New York City",
+                  "type": "city",
+                  "year": 2020
+                }
+              },
+              "possible_answer_item": {
+                "database_us_census.get_population": {
+                  "area": [
+                    "New York City",
+                    "NY",
+                    "New York City, NY",
+                    "NYC"
+                  ],
+                  "type": [
+                    "city"
+                  ],
+                  "year": [
+                    "",
+                    2000
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Invalid value for parameter 'area': 'Los Angeles'. Expected one of ['New York City', 'NY', 'New York City, NY', 'NYC']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "database_us_census.get_population": {
+                  "area": "Los Angeles",
+                  "type": "city",
+                  "year": 2020
+                }
+              },
+              "possible_answer_item": {
+                "database_us_census.get_population": {
+                  "area": [
+                    "New York City",
+                    "NY",
+                    "New York City, NY",
+                    "NYC"
+                  ],
+                  "type": [
+                    "city"
+                  ],
+                  "year": [
+                    "",
+                    2000
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 2": {
+              "sub_error": [
+                "Invalid value for parameter 'area': 'Alaska'. Expected one of ['New York City', 'NY', 'New York City, NY', 'NYC']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "database_us_census.get_population": {
+                  "area": "Alaska",
+                  "type": "state",
+                  "year": 2020
+                }
+              },
+              "possible_answer_item": {
+                "database_us_census.get_population": {
+                  "area": [
+                    "New York City",
+                    "NY",
+                    "New York City, NY",
+                    "NYC"
+                  ],
+                  "type": [
+                    "city"
+                  ],
+                  "year": [
+                    "",
+                    2000
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 3": {
+              "sub_error": [
+                "Invalid value for parameter 'area': 'USA'. Expected one of ['New York City', 'NY', 'New York City, NY', 'NYC']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "database_us_census.get_population": {
+                  "area": "USA",
+                  "type": "country",
+                  "year": 2020
+                }
+              },
+              "possible_answer_item": {
+                "database_us_census.get_population": {
+                  "area": [
+                    "New York City",
+                    "NY",
+                    "New York City, NY",
+                    "NYC"
+                  ],
+                  "type": [
+                    "city"
+                  ],
+                  "year": [
+                    "",
+                    2000
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"database_us_census.get_population\", \"arguments\": {\"area\": \"New York City\", \"type\": \"city\", \"year\": 2020}}\n</tool_call>\n<tool_call>\n{\"name\": \"database_us_census.get_population\", \"arguments\": {\"area\": \"Los Angeles\", \"type\": \"city\", \"year\": 2020}}\n</tool_call>\n<tool_call>\n{\"name\":",
+        "possible_answer": [
+          {
+            "database_us_census.get_population": {
+              "area": [
+                "New York City",
+                "NY",
+                "New York City, NY",
+                "NYC"
+              ],
+              "type": [
+                "city"
+              ],
+              "year": [
+                "",
+                2000
+              ]
+            }
+          },
+          {
+            "database_us_census.get_population": {
+              "area": [
+                "Los Angeles",
+                "Los Angeles, CA",
+                "CA",
+                "Los Angeles, CA"
+              ],
+              "type": [
+                "city"
+              ],
+              "year": [
+                "",
+                2000
+              ]
+            }
+          },
+          {
+            "database_us_census.get_population": {
+              "area": [
+                "Alaska"
+              ],
+              "type": [
+                "state"
+              ],
+              "year": [
+                "",
+                2000
+              ]
+            }
+          },
+          {
+            "database_us_census.get_population": {
+              "area": [
+                "USA",
+                "United States",
+                "United States of America"
+              ],
+              "type": [
+                "country"
+              ],
+              "year": [
+                "",
+                2000
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_9",
+        "error_type": "parallel_function_checker_no_order:wrong_count",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"find_movie_showing\", \"arguments\": {\"location\": \"San Diego\", \"movie\": [\"Tenet\", \"No Time To Die\"], \"time\": [\"5 pm\", \"7:30 pm\"]}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "find_movie_showing": {
+              "location": [
+                "San Diego",
+                "San Diego, CA",
+                "CA"
+              ],
+              "movie": [
+                [
+                  "Tenet"
+                ]
+              ],
+              "time": [
+                [
+                  "5 pm"
+                ],
+                [
+                  "17:00"
+                ]
+              ]
+            }
+          },
+          {
+            "find_movie_showing": {
+              "location": [
+                "San Diego",
+                "San Diego, CA",
+                "CA"
+              ],
+              "movie": [
+                [
+                  "No Time To Die"
+                ]
+              ],
+              "time": [
+                [
+                  "7:30 pm"
+                ],
+                [
+                  "19:30"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "parallel_multiple": [
+      {
+        "id": "parallel_multiple_2",
+        "error_type": "parallel_function_checker_no_order:wrong_count",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"circle.calculate_area\", \"arguments\": {\"radius\": 5}}\n</tool_call>\n<tool_call>\n{\"name\": \"circle.calculate_perimeter\", \"arguments\": {\"length\": 5, \"breadth\": 5}}\n</tool_call>\n<tool_call>\n{\"name\": \"circle.calculate_circumference\", \"arguments\": {\"diameter\": 10}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "circle.calculate_area": {
+              "radius": [
+                5
+              ]
+            }
+          },
+          {
+            "circle.calculate_circumference": {
+              "diameter": [
+                10
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_multiple_13",
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "error": [
+          "Could not find a matching function among index [1] of model output for index 1 of possible answers.",
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Invalid value for parameter 'substance': 'aluminum'. Expected one of ['Aluminium', 'aluminium']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "energy_calculator.calculate": {
+                  "substance": "aluminum",
+                  "mass": 100.0,
+                  "initial_temperature": 25.0,
+                  "final_temperature": 100.0,
+                  "unit": "joules"
+                }
+              },
+              "possible_answer_item": {
+                "energy_calculator.calculate": {
+                  "substance": [
+                    "Aluminium",
+                    "aluminium"
+                  ],
+                  "mass": [
+                    100.0
+                  ],
+                  "initial_temperature": [
+                    25.0
+                  ],
+                  "final_temperature": [
+                    100.0
+                  ],
+                  "unit": [
+                    "joules",
+                    ""
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"energy_calculator.calculate\", \"arguments\": {\"substance\": \"water\", \"mass\": 100.0, \"initial_temperature\": 25.0, \"final_temperature\": 100.0, \"unit\": \"joules\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"energy_calculator.calculate\", \"arguments\": {\"substance\": \"aluminum\", \"mass\": 100.0, \"i",
+        "possible_answer": [
+          {
+            "energy_calculator.calculate": {
+              "substance": [
+                "water"
+              ],
+              "mass": [
+                100.0
+              ],
+              "initial_temperature": [
+                25.0
+              ],
+              "final_temperature": [
+                100.0
+              ],
+              "unit": [
+                "joules",
+                ""
+              ]
+            }
+          },
+          {
+            "energy_calculator.calculate": {
+              "substance": [
+                "Aluminium",
+                "aluminium"
+              ],
+              "mass": [
+                100.0
+              ],
+              "initial_temperature": [
+                25.0
+              ],
+              "final_temperature": [
+                100.0
+              ],
+              "unit": [
+                "joules",
+                ""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "irrelevance": [
+      {
+        "id": "irrelevance_10",
+        "error_type": "unnecessary_tool_call",
+        "model_result_raw": "<tool_call>\n{\"name\": \"calculus.compute_definite_integral\", \"arguments\": {\"function\": \"lambda x: 2*x\", \"interval\": [1, 2], \"num_of_partitions\": 1000}}\n</tool_call>"
+      },
+      {
+        "id": "irrelevance_11",
+        "error_type": "unnecessary_tool_call",
+        "model_result_raw": "<tool_call>\n{\"name\": \"get_closest_prime\", \"arguments\": {\"number\": 30, \"skip\": 0}}\n</tool_call>"
+      }
+    ],
+    "live_simple": [
+      {
+        "id": "live_simple_13-3-9",
+        "error_type": "value_error:string",
+        "error": [
+          "Invalid value for parameter 'location': '上海, CN'. Expected one of ['Shanghai, China', '\\\\u4e0a\\\\u6d77,\\\\u4e2d\\\\u56fd']. Case insensitive."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"上海, CN\", \"unit\": \"celsius\"}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "get_current_weather": {
+              "location": [
+                "Shanghai, China",
+                "\\u4e0a\\u6d77,\\u4e2d\\u56fd"
+              ],
+              "unit": [
+                "celsius"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "live_simple_26-6-0",
+        "error_type": "value_error:string",
+        "error": [
+          "Invalid value for parameter 'loc': '123 Đường Đại học, Berkeley, CA 94704'. Expected one of ['123 Đường Đại học, Berkeley, CA', '123 University Street, Berkeley, CA']. Case insensitive."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"uber.ride\", \"arguments\": {\"loc\": \"123 Đường Đại học, Berkeley, CA 94704\", \"type\": \"plus\", \"time\": 10}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "uber.ride": {
+              "loc": [
+                "123 Đường Đại học, Berkeley, CA",
+                "123 University Street, Berkeley, CA"
+              ],
+              "type": [
+                "plus"
+              ],
+              "time": [
+                10
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "live_multiple": [
+      {
+        "id": "live_multiple_26-6-1",
+        "error_type": "value_error:string",
+        "error": [
+          "Invalid value for parameter 'query': 'shishir patil'. Expected one of [\"Shishir Patil's birthday\", 'Shishir Patil birthday']. Case insensitive."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"recall_memory_search\", \"arguments\": {\"query\": \"shishir patil\", \"page\": 0, \"request_heartbeat\": false}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "recall_memory_search": {
+              "query": [
+                "Shishir Patil's birthday",
+                "Shishir Patil birthday"
+              ],
+              "page": [
+                "",
+                0
+              ],
+              "request_heartbeat": [
+                "",
+                false
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "live_multiple_34-11-0",
+        "error_type": "value_error:string",
+        "error": [
+          "Invalid value for parameter 'location': 'Letterkenny, UK'. Expected one of ['Letterkenny, Ireland']. Case insensitive."
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"get_news_report\", \"arguments\": {\"location\": \"Letterkenny, UK\"}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "get_news_report": {
+              "location": [
+                "Letterkenny, Ireland"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "live_parallel": [
+      {
+        "id": "live_parallel_0-0-0",
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Invalid value for parameter 'location': '北京, 北京'. Expected one of ['Beijing, China']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "get_current_weather": {
+                  "location": "北京, 北京"
+                }
+              },
+              "possible_answer_item": {
+                "get_current_weather": {
+                  "location": [
+                    "Beijing, China"
+                  ],
+                  "unit": [
+                    "",
+                    "fahrenheit"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Invalid value for parameter 'location': '上海, 上海'. Expected one of ['Beijing, China']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "get_current_weather": {
+                  "location": "上海, 上海"
+                }
+              },
+              "possible_answer_item": {
+                "get_current_weather": {
+                  "location": [
+                    "Beijing, China"
+                  ],
+                  "unit": [
+                    "",
+                    "fahrenheit"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"北京, 北京\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"上海, 上海\"}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "get_current_weather": {
+              "location": [
+                "Beijing, China"
+              ],
+              "unit": [
+                "",
+                "fahrenheit"
+              ]
+            }
+          },
+          {
+            "get_current_weather": {
+              "location": [
+                "Shanghai, China"
+              ],
+              "unit": [
+                "",
+                "fahrenheit"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "live_parallel_6-3-0",
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "error": [
+          "Could not find a matching function among index [1] of model output for index 1 of possible answers.",
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Invalid value for parameter 'location': 'Bordeaux'. Expected one of ['Bordeaux, France']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "get_snow_report": {
+                  "location": "Bordeaux"
+                }
+              },
+              "possible_answer_item": {
+                "get_snow_report": {
+                  "location": [
+                    "Bordeaux, France"
+                  ],
+                  "unit": [
+                    "",
+                    "fahrenheit"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"get_snow_report\", \"arguments\": {\"location\": \"Paris, France\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_snow_report\", \"arguments\": {\"location\": \"Bordeaux\"}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "get_snow_report": {
+              "location": [
+                "Paris, France"
+              ],
+              "unit": [
+                "",
+                "fahrenheit"
+              ]
+            }
+          },
+          {
+            "get_snow_report": {
+              "location": [
+                "Bordeaux, France"
+              ],
+              "unit": [
+                "",
+                "fahrenheit"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "live_parallel_multiple": [
+      {
+        "id": "live_parallel_multiple_0-0-0",
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Invalid value for parameter 'newIngredients': 'no anchovies'. Expected one of ['']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "ChaFod": {
+                  "foodItem": "Caesar salad",
+                  "newIngredients": "no anchovies",
+                  "removeIngredients": "anchovies",
+                  "specialInstructions": "no anchovies"
+                }
+              },
+              "possible_answer_item": {
+                "ChaFod": {
+                  "foodItem": [
+                    "Caesar salad"
+                  ],
+                  "newIngredients": [
+                    ""
+                  ],
+                  "removeIngredients": [
+                    "anchovies",
+                    "anchovy"
+                  ],
+                  "specialInstructions": [
+                    ""
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Function name 'ChaFod' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "ChaDri.change_drink": {
+                  "drink_id": "123",
+                  "new_preferences": {
+                    "size": "large",
+                    "temperature": "hot",
+                    "sweetness_level": "regular",
+                    "milk_type": "almond",
+                    "special_instructions": "no anchovies"
+                  }
+                }
+              },
+              "possible_answer_item": {
+                "ChaFod": {
+                  "foodItem": [
+                    "Caesar salad"
+                  ],
+                  "newIngredients": [
+                    ""
+                  ],
+                  "removeIngredients": [
+                    "anchovies",
+                    "anchovy"
+                  ],
+                  "specialInstructions": [
+                    ""
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"ChaFod\", \"arguments\": {\"foodItem\": \"Caesar salad\", \"newIngredients\": \"no anchovies\", \"removeIngredients\": \"anchovies\", \"specialInstructions\": \"no anchovies\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"ChaDri.change_drink\", \"arguments\": {\"drink_id\": \"123\", \"new_preferences\": {\"size\": \"",
+        "possible_answer": [
+          {
+            "ChaFod": {
+              "foodItem": [
+                "Caesar salad"
+              ],
+              "newIngredients": [
+                ""
+              ],
+              "removeIngredients": [
+                "anchovies",
+                "anchovy"
+              ],
+              "specialInstructions": [
+                ""
+              ]
+            }
+          },
+          {
+            "ChaDri.change_drink": {
+              "drink_id": [
+                "123"
+              ],
+              "new_preferences": [
+                {
+                  "size": [
+                    "large"
+                  ],
+                  "temperature": [
+                    "hot"
+                  ],
+                  "sweetness_level": [
+                    "",
+                    "regular"
+                  ],
+                  "milk_type": [
+                    "almond"
+                  ],
+                  "special_instructions": [
+                    ""
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "live_parallel_multiple_1-1-0",
+        "error_type": "parallel_function_checker_no_order:cannot_find_match",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Invalid value for parameter 'location': '广州, China'. Expected one of ['Guangzhou, China']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "get_current_weather": {
+                  "location": "广州, China",
+                  "unit": "metric"
+                }
+              },
+              "possible_answer_item": {
+                "get_current_weather": {
+                  "location": [
+                    "Guangzhou, China"
+                  ],
+                  "unit": [
+                    "metric"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Invalid value for parameter 'location': '北京, China'. Expected one of ['Guangzhou, China']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "get_current_weather": {
+                  "location": "北京, China",
+                  "unit": "metric"
+                }
+              },
+              "possible_answer_item": {
+                "get_current_weather": {
+                  "location": [
+                    "Guangzhou, China"
+                  ],
+                  "unit": [
+                    "metric"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "model_result_raw": "<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"广州, China\", \"unit\": \"metric\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"北京, China\", \"unit\": \"metric\"}}\n</tool_call>",
+        "possible_answer": [
+          {
+            "get_current_weather": {
+              "location": [
+                "Guangzhou, China"
+              ],
+              "unit": [
+                "metric"
+              ]
+            }
+          },
+          {
+            "get_current_weather": {
+              "location": [
+                "Beijing, China"
+              ],
+              "unit": [
+                "metric"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "live_irrelevance": [
+      {
+        "id": "live_irrelevance_81-2-69",
+        "error_type": "unnecessary_tool_call",
+        "model_result_raw": "<tool_call>\n{\"name\": \"get_current_weather\", \"arguments\": {\"location\": \"New York, NY\", \"unit\": \"fahrenheit\"}}\n</tool_call>"
+      },
+      {
+        "id": "live_irrelevance_104-4-0",
+        "error_type": "unnecessary_tool_call",
+        "model_result_raw": "<tool_call>\n{\"name\": \"ChaFod\", \"arguments\": {\"TheFod\": \"WHOPPER\"}}\n</tool_call>"
+      }
+    ]
+  }
+}

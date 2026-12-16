@@ -121,3 +121,42 @@
      - **多轮仍受限于环境交互差异**：`ToolACE` 多轮多为“1 次查询 → 总结文本”，与 BFCL Multi-Turn 需要连续 4–6 步操作文件系统/状态机的复杂度仍有显著鸿沟，因此多轮未能超越 Baseline。
 3. **跨模式微调漂移（验证模式一致性原则）**：
    - 仅用非思考格式微调的 `SFT-Targeted` 在强行开启思考模式（`sft_targeted_think`）时，输出可解析率骤降至 84.35%、`Live AST` 跌至 40.00%（模型打开 `<think>` 后直接输出 `<tool_call>` 而未闭合 `</think>`）。这直接证明：**若希望保留思考能力，微调数据必须包含带 `<think>...</think>` 的双模式轨迹**。
+
+---
+
+## 3.3 自主探索与 3.4 开放式讨论（接力成果摘要）
+
+> 完整实验设计、统计显著性检验（Bootstrap 95% CI & McNemar 精确检验）、逐题审计表、4 张分析图表及 3.4 五维开放式讨论请见 **[`docs/report_3_3_3_4.md`](./docs/report_3_3_3_4.md)**，8 模型完整 17 类对比见 [`results/summary/full_comparison_3_1_3_2_3_3.md`](./results/summary/full_comparison_3_1_3_2_3_3.md)。
+
+### 核心发现速览
+
+1. **受控帕累托扫频与深层误差解耦（`SFT-Neg0` / `SFT-Neg10` / `SFT-Targeted`）**：
+   - 将 `parallel` 桶中嵌套的 `missing_optional` 展开后，`SFT-Targeted` 的真实漏填可选参数高达 **80 例**（Baseline 仅 12 例），叠加过度拒答（45 例）合计 +86 例，已超过其相对 Baseline 的全部单轮 AST 退化（+71 例）。
+   - 在固定正向源配比（`xLAM+ToolACE`）下扫描负样本比例 `0% → 10% → 25%`：`Irrelevance` 从 `27.50% → 83.61% → 89.44%` 攀升，但同步引发**保守溢出效应**（`over_refusal` `4→11→45`、`missing_optional` `35→73→80`）；其中 0% 组 `SFT-Neg0` 在 `Non-Live AST`（官方 4 组全量）达到 **82.42%**（+1.48% 超越 Baseline），且因含多轮文本终止步仍保住 27.50% `Irrelevance`（远高于纯 xLAM 的 1.67%）。
+2. **数据审计与单变量因果干预（`SFT-Calibrated`）**：
+   - 训练数据审计显示 `ToolACE` 可选参数填充率仅 **42.01%**（39.03% 填 0 个可选参，是 `xLAM` 1.46% 的 **26.7×**）。
+   - 在 10% 负样本基础上仅施加通用零泄露可选参数完整性筛选（训练集填充率 `72.0% → 97.9%`），`SFT-Calibrated` 将 `missing_optional` 近乎腰斩（`73 → 40`），`simple_python` 反弹至 **89.75%**（+5.0%），且在 **Multi-Turn 全部 4 类**上全面超越/追平 Baseline（宏平均 **12.00%** vs Baseline 7.00% / Targeted 4.00%，打破 `miss_func` 0% 零分）；同时暴露出**可选参数双边跷跷板**（未提及可选参过度填充 `8 → 21`）与 **Token 级梯度稀释**（`Irrelevance` 83.6% → 74.2%）。
+3. **泛化压力测试与双决策边界独立性**：
+   - 在 120 题分层扰动上，+6 干扰工具+候选乱序使 Baseline 下跌 -4.17%（选对率 90.8%），而 `SFT-Calibrated` 稳定在 **82.50%**（选对率 **98.33%**）；全部函数名混淆为未见 ID（`api_fn_XX`）后，`SFT-Calibrated` 仍保持最高工具选择率（**95.00%** vs Baseline 90.00%）。
+   - 在 BFCL 官方 81 题 `multi_turn_miss_param` Turn-0 上，所有 SFT 模型的缺参追问率（1.2%–39.5%）均低于 Baseline（45.7%），证明“无适用工具”与“有适用工具但缺必填参数”是两条相互独立的决策边界。
+4. **BFCL 自动评测假阴性审计与排名反转**：
+   - 对 6 个模型在 `live_simple` 上的全部 197 例报错逐题人工审计显示 **26.3%–51.6%** 属于社区 schema 矛盾（如 `cmd_controller.execute` 的 `enum` 与 `default` 冲突）、GT 错标或刚性字符串匹配假阴性；严格遵守枚举的 `SFT-Calibrated` 反而被扣分最多，去除假阴性后语义准确率跃居第一（**85.00%** vs Baseline 77.00%，+8.0%），与原始榜（`Neg10 71% > Calibrated 69%`）发生**排名反转**。
+
+### 一键复现 3.3 新增实验与图表
+
+```bash
+# 1. 构造 3.3 受控扫频与因果干预数据集（零 BFCL 泄露校验）
+HF_ENDPOINT=https://hf-mirror.com .venv/bin/python src/prepare_sft_3_3.py --variants sft_neg0 sft_neg10 sft_calibrated_neg10
+
+# 2. 训练 LoRA 并自动导出 HF PEFT 权重
+.venv/bin/python src/train_lora.py --config configs/sft_neg0.yaml
+.venv/bin/python src/train_lora.py --config configs/sft_neg10.yaml
+.venv/bin/python src/train_lora.py --config configs/sft_calibrated_neg10.yaml
+
+# 3. BFCL 评测、5 模型压力测试、统计显著性检验、人工审计与出图
+.venv/bin/python src/eval_bfcl.py --run-name sft_calibrated_neg10_nothink --adapter-path adapters/sft_calibrated_neg10 --scope main --batch-size 8
+.venv/bin/python src/eval_stress_test.py --batch-size 8 --models baseline=none sft_generic=adapters/sft_generic sft_targeted=adapters/sft_targeted sft_neg10=adapters/sft_neg10 sft_calibrated_neg10=adapters/sft_calibrated_neg10
+.venv/bin/python src/stats_and_audit.py --runs baseline_nothink sft_generic_nothink sft_neg0_nothink sft_neg10_nothink sft_calibrated_neg10_nothink sft_targeted_nothink
+.venv/bin/python src/audit_live_simple.py
+.venv/bin/python src/plot_3_3_figures.py
+```

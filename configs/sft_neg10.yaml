@@ -1,0 +1,31 @@
+name: sft_neg10
+model: models/Qwen3-1.7B-8bit
+data: data/sft_neg10
+adapter_path: adapters/sft_neg10
+seed: 42
+num_layers: 16
+batch_size: 4
+grad_accumulation_steps: 2
+iters: 300
+learning_rate: 8.0e-5
+min_learning_rate: 1.0e-5
+warmup_steps: 15
+weight_decay: 0.01
+max_seq_length: 1536
+val_batches: 20
+steps_per_report: 30
+steps_per_eval: 100
+steps_per_save: 300
+grad_checkpoint: true
+lora_parameters:
+  rank: 16
+  scale: 2.0
+  dropout: 0.05
+  keys:
+    - self_attn.q_proj
+    - self_attn.k_proj
+    - self_attn.v_proj
+    - self_attn.o_proj
+    - mlp.gate_proj
+    - mlp.up_proj
+    - mlp.down_proj

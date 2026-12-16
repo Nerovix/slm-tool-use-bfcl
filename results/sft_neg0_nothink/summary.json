@@ -1,0 +1,157 @@
+{
+  "run_name": "sft_neg0_nothink",
+  "model_path": "models/Qwen3-1.7B-8bit",
+  "adapter_path": "adapters/sft_neg0",
+  "scope": "main",
+  "enable_thinking": false,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "bfcl_eval_version": "2026.3.23",
+  "seed": 42,
+  "categories": {
+    "simple_python": {
+      "accuracy": 0.895,
+      "correct_count": 358,
+      "total_count": 400,
+      "total_official": 400,
+      "is_full": true,
+      "avg_input_tokens": 260.06,
+      "avg_output_tokens": 37.07,
+      "total_output_tokens": 14829,
+      "avg_latency_s": 1.178
+    },
+    "simple_java": {
+      "accuracy": 0.65,
+      "correct_count": 65,
+      "total_count": 100,
+      "total_official": 100,
+      "is_full": true,
+      "avg_input_tokens": 318.57,
+      "avg_output_tokens": 41.27,
+      "total_output_tokens": 4127,
+      "avg_latency_s": 0.378
+    },
+    "simple_javascript": {
+      "accuracy": 0.62,
+      "correct_count": 31,
+      "total_count": 50,
+      "total_official": 50,
+      "is_full": true,
+      "avg_input_tokens": 330.04,
+      "avg_output_tokens": 40.0,
+      "total_output_tokens": 2000,
+      "avg_latency_s": 0.398
+    },
+    "multiple": {
+      "accuracy": 0.905,
+      "correct_count": 181,
+      "total_count": 200,
+      "total_official": 200,
+      "is_full": true,
+      "avg_input_tokens": 500.51,
+      "avg_output_tokens": 36.49,
+      "total_output_tokens": 7299,
+      "avg_latency_s": 0.441
+    },
+    "parallel": {
+      "accuracy": 0.85,
+      "correct_count": 170,
+      "total_count": 200,
+      "total_official": 200,
+      "is_full": true,
+      "avg_input_tokens": 298.05,
+      "avg_output_tokens": 100.67,
+      "total_output_tokens": 20135,
+      "avg_latency_s": 0.649
+    },
+    "parallel_multiple": {
+      "accuracy": 0.82,
+      "correct_count": 164,
+      "total_count": 200,
+      "total_official": 200,
+      "is_full": true,
+      "avg_input_tokens": 532.6,
+      "avg_output_tokens": 113.08,
+      "total_output_tokens": 22616,
+      "avg_latency_s": 0.936
+    },
+    "irrelevance": {
+      "accuracy": 0.3125,
+      "correct_count": 75,
+      "total_count": 240,
+      "total_official": 240,
+      "is_full": true,
+      "avg_input_tokens": 249.3,
+      "avg_output_tokens": 55.24,
+      "total_output_tokens": 13258,
+      "avg_latency_s": 0.676
+    },
+    "live_simple": {
+      "accuracy": 0.67,
+      "correct_count": 67,
+      "total_count": 100,
+      "total_official": 258,
+      "is_full": false,
+      "avg_input_tokens": 338.7,
+      "avg_output_tokens": 45.07,
+      "total_output_tokens": 4507,
+      "avg_latency_s": 0.659
+    },
+    "live_multiple": {
+      "accuracy": 0.616667,
+      "correct_count": 74,
+      "total_count": 120,
+      "total_official": 1053,
+      "is_full": false,
+      "avg_input_tokens": 1078.78,
+      "avg_output_tokens": 39.93,
+      "total_output_tokens": 4792,
+      "avg_latency_s": 1.351
+    },
+    "live_parallel": {
+      "accuracy": 0.5625,
+      "correct_count": 9,
+      "total_count": 16,
+      "total_official": 16,
+      "is_full": true,
+      "avg_input_tokens": 327.56,
+      "avg_output_tokens": 77.81,
+      "total_output_tokens": 1245,
+      "avg_latency_s": 0.895
+    },
+    "live_parallel_multiple": {
+      "accuracy": 0.708333,
+      "correct_count": 17,
+      "total_count": 24,
+      "total_official": 24,
+      "is_full": true,
+      "avg_input_tokens": 973.5,
+      "avg_output_tokens": 69.25,
+      "total_output_tokens": 1662,
+      "avg_latency_s": 1.734
+    },
+    "live_irrelevance": {
+      "accuracy": 0.2,
+      "correct_count": 24,
+      "total_count": 120,
+      "total_official": 884,
+      "is_full": false,
+      "avg_input_tokens": 668.4,
+      "avg_output_tokens": 58.74,
+      "total_output_tokens": 7049,
+      "avg_latency_s": 58.587
+    },
+    "live_relevance": {
+      "accuracy": 0.9375,
+      "correct_count": 15,
+      "total_count": 16,
+      "total_official": 16,
+      "is_full": true,
+      "avg_input_tokens": 851.06,
+      "avg_output_tokens": 49.06,
+      "total_output_tokens": 785,
+      "avg_latency_s": 22.171
+    }
+  },
+  "wall_time_s": 8770.73
+}

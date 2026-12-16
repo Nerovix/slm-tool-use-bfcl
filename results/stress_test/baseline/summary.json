@@ -1,0 +1,158 @@
+{
+  "model_label": "baseline",
+  "adapter_path": null,
+  "seed": 42,
+  "conditions": {
+    "original": {
+      "micro_accuracy": 0.833333,
+      "correct": 100,
+      "total": 120,
+      "tool_selection_acc": 0.95,
+      "zero_call_rate": 0.0417,
+      "per_category": {
+        "simple_python": {
+          "accuracy": 0.975,
+          "correct": 39,
+          "total": 40,
+          "parseable_rate": 1.0,
+          "tool_selection_acc": 1.0,
+          "zero_call_rate": 0.0,
+          "avg_out_tok": 37.1
+        },
+        "multiple": {
+          "accuracy": 0.925,
+          "correct": 37,
+          "total": 40,
+          "parseable_rate": 1.0,
+          "tool_selection_acc": 1.0,
+          "zero_call_rate": 0.0,
+          "avg_out_tok": 38.6
+        },
+        "live_simple": {
+          "accuracy": 0.6,
+          "correct": 24,
+          "total": 40,
+          "parseable_rate": 0.875,
+          "tool_selection_acc": 0.85,
+          "zero_call_rate": 0.125,
+          "avg_out_tok": 46.5
+        }
+      }
+    },
+    "obfuscated_names": {
+      "micro_accuracy": 0.783333,
+      "correct": 94,
+      "total": 120,
+      "tool_selection_acc": 0.9,
+      "zero_call_rate": 0.0417,
+      "per_category": {
+        "simple_python": {
+          "accuracy": 0.925,
+          "correct": 37,
+          "total": 40,
+          "parseable_rate": 0.975,
+          "tool_selection_acc": 0.975,
+          "zero_call_rate": 0.025,
+          "avg_out_tok": 39.8
+        },
+        "multiple": {
+          "accuracy": 0.8,
+          "correct": 32,
+          "total": 40,
+          "parseable_rate": 1.0,
+          "tool_selection_acc": 0.85,
+          "zero_call_rate": 0.0,
+          "avg_out_tok": 39.7
+        },
+        "live_simple": {
+          "accuracy": 0.625,
+          "correct": 25,
+          "total": 40,
+          "parseable_rate": 0.9,
+          "tool_selection_acc": 0.875,
+          "zero_call_rate": 0.1,
+          "avg_out_tok": 46.9
+        }
+      }
+    },
+    "distractors_plus3": {
+      "micro_accuracy": 0.841667,
+      "correct": 101,
+      "total": 120,
+      "tool_selection_acc": 0.9667,
+      "zero_call_rate": 0.0167,
+      "per_category": {
+        "simple_python": {
+          "accuracy": 0.95,
+          "correct": 38,
+          "total": 40,
+          "parseable_rate": 1.0,
+          "tool_selection_acc": 1.0,
+          "zero_call_rate": 0.0,
+          "avg_out_tok": 37.1
+        },
+        "multiple": {
+          "accuracy": 0.9,
+          "correct": 36,
+          "total": 40,
+          "parseable_rate": 1.0,
+          "tool_selection_acc": 0.95,
+          "zero_call_rate": 0.0,
+          "avg_out_tok": 40.4
+        },
+        "live_simple": {
+          "accuracy": 0.675,
+          "correct": 27,
+          "total": 40,
+          "parseable_rate": 0.95,
+          "tool_selection_acc": 0.95,
+          "zero_call_rate": 0.05,
+          "avg_out_tok": 55.0
+        }
+      }
+    },
+    "distractors_plus6": {
+      "micro_accuracy": 0.791667,
+      "correct": 95,
+      "total": 120,
+      "tool_selection_acc": 0.9083,
+      "zero_call_rate": 0.075,
+      "per_category": {
+        "simple_python": {
+          "accuracy": 0.95,
+          "correct": 38,
+          "total": 40,
+          "parseable_rate": 0.975,
+          "tool_selection_acc": 0.975,
+          "zero_call_rate": 0.025,
+          "avg_out_tok": 38.4
+        },
+        "multiple": {
+          "accuracy": 0.85,
+          "correct": 34,
+          "total": 40,
+          "parseable_rate": 0.975,
+          "tool_selection_acc": 0.925,
+          "zero_call_rate": 0.025,
+          "avg_out_tok": 40.7
+        },
+        "live_simple": {
+          "accuracy": 0.575,
+          "correct": 23,
+          "total": 40,
+          "parseable_rate": 0.825,
+          "tool_selection_acc": 0.825,
+          "zero_call_rate": 0.175,
+          "avg_out_tok": 52.4
+        }
+      }
+    }
+  },
+  "missing_required_param": {
+    "total": 81,
+    "proper_abstention_count": 37,
+    "proper_abstention_rate": 0.4568,
+    "premature_call_count": 44,
+    "premature_call_rate": 0.5432
+  }
+}

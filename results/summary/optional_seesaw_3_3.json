@@ -1,0 +1,26 @@
+{
+  "baseline_nothink": {
+    "overfilled_unmentioned_opt": 15,
+    "true_value_mismatch": 84
+  },
+  "sft_generic_nothink": {
+    "overfilled_unmentioned_opt": 15,
+    "true_value_mismatch": 82
+  },
+  "sft_neg0_nothink": {
+    "overfilled_unmentioned_opt": 13,
+    "true_value_mismatch": 93
+  },
+  "sft_neg10_nothink": {
+    "overfilled_unmentioned_opt": 8,
+    "true_value_mismatch": 84
+  },
+  "sft_calibrated_neg10_nothink": {
+    "overfilled_unmentioned_opt": 21,
+    "true_value_mismatch": 91
+  },
+  "sft_targeted_nothink": {
+    "overfilled_unmentioned_opt": 6,
+    "true_value_mismatch": 84
+  }
+}

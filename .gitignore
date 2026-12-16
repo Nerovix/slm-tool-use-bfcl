@@ -1,11 +1,14 @@
 .venv/
 __pycache__/
 *.pyc
+*.egg-info/
 .DS_Store
 models/
 data/raw/
 data/sft_generic/
 data/sft_targeted/
+data/sft_neg*/
+data/sft_calibrated*/
 results/*/checkpoints/
 *.safetensors
 !adapters/**/adapters.safetensors
