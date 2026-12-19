@@ -62,7 +62,7 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\pct}{\%}
 \newcommand{\tabnote}[1]{\par\smallskip\noindent\footnotesize\color{inkgray}#1\par}
-\newcommand{\figfile}[1]{\IfFileExists{figures/#1.pdf}{\includegraphics[width=\linewidth]{figures/#1.png}}{\fbox{\parbox[c][4cm][c]{.92\linewidth}{\centering 请将源码包中的 figures 目录放在本文件旁，再重新编译。}}}}
+\newcommand{\figfile}[1]{\IfFileExists{figures/#1.png}{\includegraphics[width=\linewidth]{figures/#1.png}}{\fbox{\parbox[c][4cm][c]{.92\linewidth}{\centering 请将源码包中的 figures 目录放在本文件旁，再重新编译。}}}}
 \newcommand{\modelnote}{模型列中的 Generic、Targeted、Neg0、Neg10、Calibrated 分别为对应的五个 SFT 组。}
 \lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{codebg},breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{blue!12!white}}
 \begin{document}
@@ -926,7 +926,7 @@ Calibrated &2,930 / 194&81,761&20.9&6.88\\\bottomrule
 \appendix
 \section{逐类评测结果}
 \begin{table}[!htb]\centering\caption{主评测逐类成绩（\%）与实际样本量}\label{tab:full}
-\small\setlength{\tabcolsep}{4pt}
+\fontsize{11pt}{11pt}\selectfont\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
 类别 & \(n/\)全量 & 基线 & Generic & Targeted & Neg0 & Neg10 & Calib.\\\midrule
 simple\_python &400/400&92.25&89.25&82.25&89.50&84.75&89.75\\
@@ -950,7 +950,9 @@ multi\_turn\_long\_context &25/200&12.00&0.00&4.00&--&--&16.00\\\bottomrule
 \tabnote{\modelnote{} Calib. 指 Calibrated。短横线表示该项尚未评测。Non-Live 7 类为全量，其余按 \(n/\)全量区分。}
 \end{table}
 
+\vspace{-1.5em}
 \section{成员分工与个人总结}
+\vspace{-1em}
 \begin{table}[!htb]
     \centering
     \renewcommand{\arraystretch}{1.6}
