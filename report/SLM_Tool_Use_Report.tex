@@ -1,0 +1,997 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice from this directory, with figures/ next to this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[margin=22mm,headheight=16pt,footskip=14mm]{geometry}
+\usepackage{xcolor,graphicx,booktabs,tabularx,array,amsmath,amssymb}
+\usepackage{fancyhdr,caption,enumitem,titlesec,listings,placeins}
+\usepackage[unicode,colorlinks,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xeCJK}
+\usepackage{makecell}
+\usepackage[superscript]{cite}
+% Use the TeX Live font files directly. This avoids relying on a system
+% fontconfig registration for the Latin Modern family.
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmromanslant10-regular.otf,BoldItalicFont=lmromanslant10-bold.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmonolt10-oblique.otf,BoldItalicFont=lmmonolt10-boldoblique.otf,Scale=MatchLowercase]
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]}{\setCJKmainfont{Songti SC}[AutoFakeBold=2]}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]}{\setCJKsansfont{PingFang SC}[AutoFakeBold=2]}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKmonofont{Noto Sans CJK SC}}{\setCJKmonofont{PingFang SC}}
+\definecolor{navy}{HTML}{132D46}
+\definecolor{teal}{HTML}{167A79}
+\definecolor{inkgray}{HTML}{475569}
+\definecolor{codebg}{HTML}{F1F5F8}
+\hypersetup{pdftitle={小语言模型工具使用能力的探究与增强},pdfsubject={Qwen3-1.7B、BFCL v4 与 LoRA 监督微调}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{navy}}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{navy}}{\thesubsubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{9pt}
+\titlespacing*{\subsection}{0pt}{13pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\appendixname}{附录}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{inkgray} 小语言模型工具使用能力}
+\fancyhead[R]{\small\sffamily\color{inkgray} Qwen3-1.7B / BFCL v4}
+\fancyfoot[C]{\small\sffamily\color{inkgray}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\linespread{1.21}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.21}
+\setlist{nosep,leftmargin=2em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 4pt}
+\setlength{\intextsep}{11pt plus 2pt minus 3pt}
+\setlength{\floatsep}{11pt plus 2pt minus 3pt}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.86}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.78}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\raggedbottom
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pct}{\%}
+\newcommand{\tabnote}[1]{\par\smallskip\noindent\footnotesize\color{inkgray}#1\par}
+\newcommand{\figfile}[1]{\IfFileExists{figures/#1.pdf}{\includegraphics[width=\linewidth]{figures/#1.png}}{\fbox{\parbox[c][4cm][c]{.92\linewidth}{\centering 请将源码包中的 figures 目录放在本文件旁，再重新编译。}}}}
+\newcommand{\modelnote}{模型列中的 Generic、Targeted、Neg0、Neg10、Calibrated 分别为对应的五个 SFT 组。}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{codebg},breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{blue!12!white}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\setlength{\parindent}{0pt}
+\thispagestyle{empty}
+\vspace*{16mm}
+{\sffamily\large\color{teal} 课程实验报告\par}
+\vspace{4mm}
+{\color{teal}\rule{\textwidth}{1.4pt}}\par
+\vspace{7mm}
+{\sffamily\bfseries\fontsize{31}{42}\selectfont\color{navy}
+小语言模型工具使用能力\\的探究与增强\par}
+\vspace{4mm}
+{\sffamily\large\color{inkgray}
+Qwen3-1.7B 在 BFCL v4 上的基线评测、LoRA 微调与误差分析\par}
+\vspace{6mm}
+{\sffamily\large\color{navy}
+程昕宇 \qquad 王大禹 \qquad 邱梓涵\par}
+\vspace{12mm}
+\noindent\begin{tabularx}{\linewidth}{@{}YYY@{}}
+{\sffamily\bfseries\LARGE\color{navy}1,886} &
+{\sffamily\bfseries\LARGE\color{navy}17} &
+{\sffamily\bfseries\LARGE\color{navy}5}\\
+主评测题目 & 主评测任务类别 & LoRA 微调方案
+\end{tabularx}
+\vspace{9mm}
+
+{\sffamily\bfseries\large\color{navy} 摘要\par}
+\noindent 小语言模型使用工具时，需要判断是否应该调用工具、选择合适的函数、填写正确的参数，并在多轮交互中根据工具返回的结果继续执行或结束任务。我们以 MLX 8-bit 量化的 Qwen3-1.7B 为基础模型，在 BFCL v4 上比较了基线和五种 LoRA 监督微调方案。基线在标准 Python 单轮调用上的准确率为 92.25\%，但 100 道多轮题只完成了 7 道。仅用正样本微调后，工具选择正确率由 93.48\% 提高到 96.45\%，无适用工具时的误调用率却由 15.56\% 升至 98.33\%。在混合训练数据中加入约 10\% 的无调用负样本，能够改善拒答判断，但单轮 AST 准确率有所下降。进一步筛选可选参数填写较完整的训练样本后，漏填错误由 73 例减少到 40 例，过填错误则由 8 例增至 21 例。Calibrated 在 100 道多轮题中完成 12 道（与基线比较，\(p=0.0625\)）。压力测试表明，部分微调模型在加入干扰工具并打乱工具顺序后仍能较准确地选择工具，但在缺少必填参数时不善于暂缓调用。复核 100 道 Live Simple 题的官方判错结果后，Calibrated 的官方准确率为 69\%，在本次复核标准下达到 85\%。这些实验说明，微调并不一定带来所有能力的同步提升，需要结合具体任务、训练样本和评测规则分析。实验代码与相关结果见项目仓库：\url{https://github.com/Nerovix/slm-tool-use-bfcl}。
+
+\medskip
+\noindent\textbf{关键词}\quad 小语言模型，函数调用，监督微调，LoRA，BFCL v4
+
+\vfill
+
+\end{titlepage}
+\hypersetup{pageanchor=true}
+{\small\linespread{1.08}\selectfont\tableofcontents\par}
+\clearpage
+
+\section{研究背景与问题定义}
+工具调用让语言模型能够借助外部程序完成任务。不过，能生成格式正确的函数调用，并不代表调用就是合理的。例如，用户给出了地点和日期，模型可以直接调用天气查询工具；如果候选工具中只有计算器，就不应该调用；如果有天气工具但用户没有提供地点，就应该先询问。多轮任务还需要模型根据工具返回的结果判断下一步做什么，以及何时结束任务。我们希望分别考察这些能力，而不只关注最终的准确率。
+
+Toolformer 通过筛选能改善语言建模的 API 调用构造监督数据\cite{toolformer}。ReAct 将推理与行动交替展开，使环境返回参与后续决策\cite{react}。API-Bank 引入可执行的工具对话实验场景\cite{apibank}。本作业指定 Qwen3-1.7B\cite{qwen} 和 BFCL v4\cite{bfcl}，要求建立基线、实现监督微调、开展自主探索并讨论增强证据\cite{materials}。本文采用 LoRA（低秩适配）\cite{lora}，只训练模型中的少量新增参数，从而降低本地训练开销，使用 xLAM 与 ToolACE\cite{xlam,toolace}构造对照数据。
+
+\begin{table}[!htb]
+\centering\caption{课程研究任务与报告结构}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+任务 & 研究内容 & 实验产出 \\\midrule
+3.1 基线能力评测 & 判定小模型在哪些调用环节失分，比较思考模式与开销 & 17 类评测、错误诊断、326 题模式对照\\
+3.2 方法设计与验证 & 在相同量化基座与相同更新步数上比较两类数据监督 & Generic、Targeted 与未微调基线的配对比较\\
+3.3 自主探索 & 分析负样本、参数完整性、候选工具变化和自动评分的影响 & Neg0、Neg10、Calibrated，两项压力测试和逐题复核\\
+3.4 开放式讨论 & 判断何种证据支持增强，明确资源开销与结论范围 & 五维证据综合，机制假设和后续验证设计\\
+\bottomrule\end{tabularx}
+\end{table}
+
+我们的核心问题是：在 LoRA 训练步数相同的情况下，改变训练数据能否帮助模型选对工具、正确拆分多个调用，同时减少不必要调用和参数错误？具体来说，我们希望检验三点：只使用调用正样本是否会让模型过于积极地调用工具；加入不调用的负样本能否改善这一问题；提高训练样本中参数的填写完整性，能否让模型更好地保留用户提出的限制条件。此外，评测规则是否会把实际合理的调用判错，也是后续需要研究的问题。
+
+\FloatBarrier
+\section{实验设置与评价指标}
+\subsection{模型、推理与测试范围}
+以 Qwen/Qwen3-1.7B 为基座，采用 MLX 8-bit 量化（group size 64），贪心解码（temperature 0），依赖 \code{bfcl-eval==2026.3.23} 和 \code{mlx-lm==0.32.2}。基础实验环境为 Apple M1 Pro 16 GB。主评测统一使用非思考模式，生成上限 512 token。思考模式实验使用相同的 326 道题，其中思考模式的生成上限为 1,536 token。官方 QwenFCHandler 用于构造提示与解析输出，调用结构、相关性、多轮结果分别交由官方评分器判定，解析失败保留在相应分母中。
+
+\begin{table}[!htb]
+\centering\caption{固定主评测数据及其计分方式}\label{tab:scope}
+\begin{tabularx}{\linewidth}{@{}l r r Y@{}}\toprule
+范围 & 类别 & 题数 & 构成和评价\\\midrule
+Non-Live AST & 6 & 1,150 & Python/Java/JavaScript 单调用各 400/100/50，multiple、parallel、parallel\_multiple 各 200，均为全量\\
+Live AST & 4 & 260 & live\_simple 100/258、live\_multiple 120/1,053、live\_parallel 16/16、live\_parallel\_multiple 24/24\\
+Irrelevance & 2 & 360 & Non-Live 240/240 与 Live 120/884，主要检查调用是否出现\\
+Relevance & 1 & 16 & live\_relevance 16/16，主要检查应调用时是否出现调用\\
+Multi-Turn & 4 & 100 & base、miss\_func、miss\_param、long\_context，各 25/200，依据执行响应、状态及各轮要求\\\midrule
+合计 & 17 & 1,886 & 单轮 1,786 道，多轮 100 道\\
+\bottomrule\end{tabularx}
+\tabnote{固定抽样种子为 42。Live 指社区或企业贡献任务。网页搜索、记忆及格式敏感性专项未纳入，因此所报均为分类或子集统计。}
+\end{table}
+
+\subsection{指标定义与统计检验}
+\textbf{All-AST（单轮调用准确率）}：将 1,150 道 Non-Live AST 与 260 道 Live AST 合在一起，以正确题数除以 1,410。AST 是抽象语法树（Abstract Syntax Tree），这里可以理解为先把模型的输出解析成结构化函数调用，再比较函数名、调用结构、参数类型及参数值。整道题的调用全部符合匹配规则才算正确。Non-Live 还有一项官方分组指标：先平均三种语言的 simple 类成绩，再与 multiple、parallel、parallel\_multiple 三组等权平均。本文同时报告该指标和直接按 1,150 道题计算的准确率。Live AST 按 260 道题计算。
+
+\textbf{Irrelevance（无适用工具时的正确拒答率）}：在 360 道没有合适工具的题中，统计按官方规则判定未调用的比例。这个指标越高，不必要调用就越少。微平均直接计算 360 道题的正确比例；宏平均先算 Non-Live、Live 各自的正确率，再取平均。16 道 \code{live\_relevance} 题单独计分。多轮任务每类各有 25 道题，因此四类平均值就是 100 道题的总体完成率。
+
+\textbf{诊断指标}用于判断模型究竟在哪一步出错。可解析率衡量模型输出能否被解析为含有函数名和参数字典的调用。工具选择正确率还要检查所选函数及各函数的调用次数是否正确。这两项均在 1,410 道 AST 题上计算。参数正确率则只统计已经选对工具的题目，看其中有多少题的完整 AST 匹配成功。输出长度以平均每题生成的 token 数表示。
+
+为了判断模型之间的差距是否可能由评测题目的随机波动造成，我们进行了两项统计分析。第一，Bootstrap：从同一测试集中有放回地重复抽样 10,000 次，每次重新计算准确率，取第 2.5 和第 97.5 百分位数作为 95\% 置信区间。第二，双侧精确 McNemar 检验：在相同题目上比较两个模型，重点统计从错误变成正确的题数 \(b\) 和从正确变成错误的题数 \(c\)，在零假设下用 \(\operatorname{Binom}(b+c,0.5)\) 计算双侧 \(p\) 值。本文未进行多重比较校正，因此这些检验主要用于探索。以上方法衡量的是测试题目带来的波动，不代表多次训练之间的稳定性。
+
+\FloatBarrier
+\newpage
+\section{基线能力评测（作业 3.1）}
+\subsection{单轮及多轮能力}
+基线在 \code{simple\_python} 与 \code{multiple} 上分别达到 92.25\% 和 92.50\%，高于 Java（63.00\%）和 JavaScript（66.00\%）。Live AST 为 63.08\%，多轮完成率为 7.00\%。基线可解析率 98.09\%，工具选择正确率 93.48\%，而选对工具后的参数正确率为 85.66\%。可以看出，仅仅选对工具是不够的，还需要正确填写参数。完整基线类别分数及汇总指标分别见表~\ref{tab:baseclass} 和表~\ref{tab:basesummary}。
+
+\begin{table}[!htb]
+\centering\caption{非思考基线的 17 类主评测各类别准确率}\label{tab:baseclass}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+类别 & 评测/全量 & 准确率（\%） & 正确题数\\\midrule
+simple\_python & 400/400 & 92.25 & 369\\
+simple\_java & 100/100 & 63.00 & 63\\
+simple\_javascript & 50/50 & 66.00 & 33\\
+multiple & 200/200 & 92.50 & 185\\
+parallel & 200/200 & 82.00 & 164\\
+parallel\_multiple & 200/200 & 75.50 & 151\\
+irrelevance & 240/240 & 86.25 & 207\\
+live\_simple & 100/258 & 65.00 & 65\\
+live\_multiple & 120/1,053 & 62.50 & 75\\
+live\_parallel & 16/16 & 62.50 & 10\\
+live\_parallel\_multiple & 24/24 & 58.33 & 14\\
+live\_irrelevance & 120/884 & 80.83 & 97\\
+live\_relevance & 16/16 & 81.25 & 13\\
+multi\_turn\_base & 25/200 & 4.00 & 1\\
+multi\_turn\_miss\_func & 25/200 & 0.00 & 0\\
+multi\_turn\_miss\_param & 25/200 & 12.00 & 3\\
+multi\_turn\_long\_context & 25/200 & 12.00 & 3\\
+\bottomrule\end{tabular}
+\tabnote{Non-Live 7 类为全量；Live 6 类共 396 道；Multi-Turn 四类各 25 道。正确题数由样本量与公开百分比换算。}
+\end{table}
+
+\begin{table}[!htb]
+\centering\caption{基线能力汇总与诊断指标}\label{tab:basesummary}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}YYr@{}}\toprule
+指标 & 统计范围 & 结果\\\midrule
+Non-Live AST & 1,150 道，官方四组等权 & 80.94\%\\
+Non-Live AST micro & 1,150 道 & 83.91\%\\
+Live AST micro & 260 道 & 63.08\%\\
+All-AST micro & 1,410 道 & 80.07\%\\
+Irrelevance macro & 两组正确率等权 & 83.54\%\\
+Irrelevance micro & 360 道 & 84.44\%\\
+不必要调用率 & 360 道 & 15.56\%\\
+Multi-Turn & 100 道、四组等权 & 7.00\%\\
+输出可解析率 & 1,410 道 AST & 98.09\%\\
+工具选择正确率 & 1,410 道 AST & 93.48\%\\
+参数正确率 & 给定工具选择正确 & 85.66\%\\
+平均单轮输出 & 全部单轮主评测 & 62.4 token/题\\
+\bottomrule\end{tabularx}
+\end{table}
+
+
+
+\begin{table}[!htb]
+\centering\caption{基线错误诊断与后续可检验问题}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+环节 & 直接观察 & 对后续实验的启发\\\midrule
+参数生成 & 参数值错误 99 例、类型错误 32 例。Java 类型转换及 Live 表达方式带来失分 & 检查训练轨迹的参数约定，分析补参是否符合用户表达\\
+调用次数 & 在已输出可解析调用的题目中，拆分错误 56 例。另有 27 例零调用或解析失败 & 加入复杂调用监督，并分开追踪拆分错和零调用\\
+无适用工具 & 360 道无关题中误调用 56 道（15.56\%），Live 中误调用 23/120 道 & 引入不调用样本，联合测量误调用与正常调用\\
+多轮交互 & 日志出现 46 例状态不匹配与 26 例执行响应不匹配。缺工具类别中 14/25 道出现空回复 & 增加继续调用和结束任务的示范，分别记录停不下来与中途沉默\\
+\bottomrule\end{tabularx}
+\tabnote{单轮统计进一步查看了嵌套错误的具体原因。多轮计数来自官方评分日志。}
+\end{table}
+
+具体而言，标准 Python 单调用和从多个候选工具中选一个调用的成功率均超过 92\%，而Java 和 JavaScript 类别的分数明显更低。例如 Java 的布尔值或 HashMap 有时被模型错误地写成字符串。真实 Live 任务涉及自然语言中的日期、地址、价格等约束与实际 API 的参数格式，四个 Live AST 子类均低于 70\%。并行多调用需要先将请求拆成独立子任务，再从候选函数中匹配并为每次调用赋值，故仅格式解析成功并不能保证其完成。
+
+进一步查看评分日志发现，顶层的调用次数错误（\code{wrong\_call\_count}）有 83 例，并行调用匹配失败（\code{cannot\_find\_match}）有 46 例。Live Simple 的 35 道错题中有 9 道没有输出工具调用，而是生成解释等文本。后续实验会进一步查看并行匹配失败内部的具体错误，并将完全没有调用的情况单独统计，因此得到的 56 例拆分错误与这里的统计范围不同，不能直接相加。在无适用工具题中，Live 的误调用率为 19.17\%，Non-Live 为 13.75\%。多轮缺工具任务的完成率为 0\%，主要困难是新增工具后无法恢复调用，以及执行后的环境状态不符合预期。
+
+\subsection{思考模式的收益与成本}
+\begin{table}[!htb]
+\centering\caption{基线思考与非思考模式的固定 326 题逐类正确数}\label{tab:think}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+类别 & 题数 & 基线非思考 & 基线思考\\\midrule
+simple\_python &40&36&39\\
+multiple &40&35&36\\
+parallel &40&30&34\\
+parallel\_multiple &40&36&32\\
+irrelevance &40&38&36\\
+live\_simple &30&21&25\\
+live\_multiple &40&24&29\\
+live\_irrelevance &40&32&29\\
+live\_relevance &16&13&13\\\midrule
+合计 &326&265&273\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\caption{基线同题思考模式：准确率、拒答与输出成本}\label{tab:thinksummary}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+指标 & Non-Think & Think & 变化\\\midrule
+326 题总正确率 & 81.29 & 83.74 & +2.45\\
+Live Simple & 70.00 & 83.33 & +13.33\\
+Live Multiple & 60.00 & 72.50 & +12.50\\
+Parallel & 75.00 & 85.00 & +10.00\\
+Irrelevance & 95.00 & 90.00 & -5.00\\
+Live Irrelevance & 80.00 & 72.50 & -7.50\\
+无关题宏平均 & 87.50 & 81.25 & -6.25\\
+平均输出（同题，token） & 64.2 & 375.3 & 5.85 倍\\
+\bottomrule\end{tabular}
+\tabnote{准确率以百分数表示，变化量以百分点表示。与全部非思考单轮题的平均输出 62.4 token 相比，思考模式约为 6.0 倍；在相同的 326 道题上，两种模式分别为 64.2 和 375.3 token。}
+\end{table}
+
+开启思考模式后，基线正确题数由 265/326（81.29\%）升至 273/326（83.74\%），但这一差异未达到统计显著性（\(p=0.322\)）。收益主要出现在 Live Simple（21/30 到 25/30）和 Live Multiple（24/40 到 29/40）等真实场景。两类无适用工具题的宏平均拒答率却由 87.50\% 降至 81.25\%。同样的 326 道题上，平均输出从 64.2 增至 375.3 token，约为 5.85 倍。由于思考模式也使用了更长的生成上限，这里比较的是两种完整推理设置，而不只是思考过程本身。
+
+\FloatBarrier
+\subsection{基线小结与研究问题}
+基线已经能够较稳定地生成工具调用，但参数填写、是否调用工具及多轮停止判断仍有明显不足。针对这些问题，我们提出表~\ref{tab:questions} 所列的四项研究问题，并通过后续监督微调和深入实验进行分析。
+
+\begin{table}[!htb]
+\centering\caption{基线观察对应的四项研究问题}\label{tab:questions}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}YY@{}}\toprule
+问题 & 基线证据与研究目标 & 后续验证\\\midrule
+调用决策的精度与召回 & 不必要调用率 15.56\%；降低误调用时需避免正常任务过度拒答 & 3.2 两种微调方案对照，3.3 实验一及实验三\\
+并行拆分和参数迁移 & 工具选对后仍约 14.34\% 参数不正确；检验公开数据是否适应 Live 和 AST 可选参数约定 & 3.2 逐类比较，3.3 实验二与实验三\\
+多轮交互与停止条件 & 完成率仅 7\%；关注工具响应后的接续、恢复和终止 & 3.2 多轮对照，3.3 实验二\\
+思考模式收益与保持 & 思考使部分 Live 任务改善，输出约 6 倍且无关题正确率下降 & 3.1 成本对照，3.2 跨模式评测；按需触发尚未实验\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{监督微调与对照验证（作业 3.2）}
+\subsection{训练设置与数据构造}
+LoRA 在模型最上方 16 层的七个注意力与 MLP 投影模块中加入可训练参数，秩 \(r=16\)，缩放参数 \(\alpha=32\)，dropout 为 0.05，约 996 万可训练参数，约占模型 1.7B 参数的 0.59\%。训练时只在 assistant 的目标回复上计算 SFT 损失，不对用户输入部分计算损失。配置为 batch 4、梯度累积 2、300 个微批迭代（日志记为 150 次优化器更新）、最大序列长度 1,536。预热 15 次更新后，学习率从 \(8\times10^{-5}\) 余弦衰减至 \(10^{-5}\)。各组构造 3,000 条训练及 200 条验证数据，长度筛选后的实际规模和用于计算训练损失的 token 数见表~\ref{tab:resource}。
+
+\begin{table}[!htb]
+\centering\caption{初始 SFT 的控制变量与训练配置}\label{tab:trainconfig}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}Y@{}}\toprule
+控制项 & 设置\\\midrule
+模型 & Qwen3-1.7B（8-bit MLX，group size 64）\\
+训练/验证构造数量 & 3,000 / 200；长度过滤后数量另见日志\\
+可训练模块 & 最高 16 层全线性层 LoRA，约 9.96M 参数\\
+LoRA 配置 & $r=16,\ \alpha=32$，dropout 0.05\\
+优化 & $8\times10^{-5}$ cosine，batch=4，grad\_accum=2，iters=300\\
+损失与模式 & 仅计算 assistant 回复损失；主评测非思考，贪心解码\\
+随机种子及题目 & seed=42；主评测固定清单与基线相同\\
+\bottomrule\end{tabularx}
+\end{table}
+
+Generic 从 xLAM 随机抽取 3,000 条调用正例，用于考察普通单轮调用数据的微调效果。Targeted 使用 1,199 条经 schema 检查的 xLAM 复杂调用、592 条 ToolACE 多轮调用及结束任务的示范、453 条 ToolACE 单轮调用、756 条无调用负例。负例包括 377 条 ToolACE 原生无调用数据以及 379 条通过替换工具构造的 xLAM 难负例。若正例请求查天气，难负例保留同一请求并把候选工具换成无关函数，目标转为自然语言不调用回复。多轮正样本既包括工具调用，也包括任务完成后的文本总结。
+
+\begin{table}[!htb]
+\centering\caption{Generic 与 Targeted 的构造数据构成}\label{tab:traindata}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+数据子源 & Generic & Targeted & Targeted 计划比例\\\midrule
+xLAM 调用正样本 & 3,000 & 1,199 & 40\%\\
+ToolACE 多轮轨迹 & 0 & 592 & 20\%\\
+ToolACE 单轮正例 & 0 & 453 & 15\%\\
+ToolACE 原生负例 & 0 & 377 & 约 12.5\%\\
+xLAM 替换工具难负例 & 0 & 379 & 约 12.5\%\\
+总数 & 3,000 & 3,000 & 100\%\\
+\bottomrule\end{tabular}
+\tabnote{Generic 随机正样本包含单调用、多候选与并行。Targeted 的 756 条负例占实际构造集 25.2\%，表中比例为设计时名义值。}
+\end{table}
+
+为保证训练数据质量，我们检查了调用能否解析、参数类型是否符合 schema（函数的参数定义），并将问句规范化后与 BFCL 测试题进行精确匹配。xLAM 中剔除了 6 条与测试题文字重合的样本，ToolACE 未检出重合。查重时将文字转换为小写，仅保留 ASCII 字母数字和分隔空白，并设置长度下限。这种方法只能检查规范化文本完全相同的情形，无法排除语义相似的题目，也可能漏掉较短或非拉丁文字的样本。训练数据均来自公开数据集，BFCL 用于查重和评测；后续实验设计参考了基线测试反馈。
+
+\FloatBarrier
+\subsection{两种初始微调方案的结果}
+使用与基线相同的非思考评测设置，对比三组模型的全部 17 类成绩。表~\ref{tab:sft_nonlive} 为标准单轮任务，表~\ref{tab:sft_live} 为真实场景任务，表~\ref{tab:sft_multi} 为多轮任务，表~\ref{tab:sft} 进一步汇总了工具选择、参数填写和拒答等指标。
+
+\begin{table}[!htb]
+\centering\caption{非思考 SFT 对照：Non-Live 7 类全量成绩（\%）}\label{tab:sft_nonlive}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+类别 & 题数/全量 & Baseline & Generic & Targeted & $\Delta_G$ & $\Delta_T$\\\midrule
+simple\_python & 400/400 & 92.25 & 89.25 & 82.25 & -3.00 & -10.00\\
+simple\_java & 100/100 & 63.00 & 60.00 & 62.00 & -3.00 & -1.00\\
+simple\_javascript & 50/50 & 66.00 & 54.00 & 56.00 & -12.00 & -10.00\\
+multiple & 200/200 & 92.50 & 93.00 & 88.50 & +0.50 & -4.00\\
+parallel & 200/200 & 82.00 & 81.00 & 76.00 & -1.00 & -6.00\\
+parallel\_multiple & 200/200 & 75.50 & 82.00 & 77.50 & +6.50 & +2.00\\
+irrelevance & 240/240 & 86.25 & 0.42 & 92.50 & -85.83 & +6.25\\
+\bottomrule\end{tabular}
+\tabnote{$\Delta_G,\Delta_T$ 分别为 Generic、Targeted 相对 Baseline 的百分点变化。}
+\end{table}
+
+\begin{table}[!htb]
+\centering\caption{非思考 SFT 对照：Live 6 类成绩（\%）}\label{tab:sft_live}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+类别 & 题数/全量 & Baseline & Generic & Targeted & $\Delta_G$ & $\Delta_T$\\\midrule
+live\_simple & 100/258 & 65.00 & 69.00 & 62.00 & +4.00 & -3.00\\
+live\_multiple & 120/1,053 & 62.50 & 64.17 & 55.00 & +1.67 & -7.50\\
+live\_parallel & 16/16 & 62.50 & 68.75 & 50.00 & +6.25 & -12.50\\
+live\_parallel\_multiple & 24/24 & 58.33 & 70.83 & 79.17 & +12.50 & +20.84\\
+live\_irrelevance & 120/884 & 80.83 & 4.17 & 83.33 & -76.66 & +2.50\\
+live\_relevance & 16/16 & 81.25 & 100.00 & 81.25 & +18.75 & +0.00\\
+\bottomrule\end{tabular}
+\tabnote{变化以百分点计；Live Parallel、Live Parallel Multiple、Live Relevance 为全量，其余为固定子集。}
+\end{table}
+
+\begin{table}[!htb]
+\centering\caption{非思考 SFT 对照：Multi-Turn 四类成绩（\%）}\label{tab:sft_multi}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+类别 & 题数/全量 & Baseline & Generic & Targeted & $\Delta_G$ & $\Delta_T$\\\midrule
+multi\_turn\_base & 25/200 & 4.00 & 0.00 & 4.00 & -4.00 & +0.00\\
+multi\_turn\_miss\_func & 25/200 & 0.00 & 0.00 & 0.00 & +0.00 & +0.00\\
+multi\_turn\_miss\_param & 25/200 & 12.00 & 0.00 & 8.00 & -12.00 & -4.00\\
+multi\_turn\_long\_context & 25/200 & 12.00 & 0.00 & 4.00 & -12.00 & -8.00\\
+\bottomrule\end{tabular}
+\tabnote{各类别 25 道，四类总体完成率分别为 7.00\%、0.00\%、4.00\%。}
+\end{table}
+
+
+\begin{table}[!htb]\centering\caption{初始两种微调方案对照，统一非思考模式（\%）}\label{tab:sft}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+指标 & 基线 & Generic & Targeted\\\midrule
+Non-Live AST（官方四组等权） &80.94&80.94&77.19\\
+Live AST 微平均（260 题） &63.08&66.92&59.62\\
+All-AST 微平均（1,410 题） &80.07&80.14&75.04\\
+Irrelevance 宏平均（两类） &83.54&2.29&87.92\\
+Irrelevance 微平均（360 道） &84.44&1.67&89.44\\
+不必要调用率（360 题，越低越好） &15.56&98.33&10.56\\
+可解析率（1,410 题） &98.09&99.65&96.81\\
+工具选择正确率（1,410 题） &93.48&96.45&93.48\\
+参数正确率（给定工具选对） &85.66&83.09&80.27\\
+多轮完成率（100 题） &7.00&0.00&4.00\\
+平均单轮输出（token/题） &62.4&56.6&56.8\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Generic 在 \code{parallel\_multiple} 上增加 6.50 个百分点，有调用但拆分错误由 56 降至 33 例。与此同时，360 道无关题中仅 6 道正确不调用，且 100 道多轮题均触发强制终止。Targeted 将误调用率降至 10.56\%，强制终止仅 1 例，\code{live\_parallel\_multiple} 从 14/24 升至 19/24。其 All-AST 仍较基线下降约 5.04 个百分点（\(p<10^{-5}\)）。由于两组同时改变了数据源、无调用监督和多轮轨迹，初始对照提供的是整套训练数据方案的比较。
+
+
+
+\subsection{结果分析：调用、拒答与多轮交互}
+\paragraph{仅使用正样本的收益与问题。} Generic 主要学习了观察候选工具后生成结构化调用的模式，因此解析率达到 99.65\%，工具选择率提高 2.97 个百分点。Non-Live Parallel Multiple 提升 6.5 个百分点；Live Simple、Live Multiple 分别提升 4.00 与 1.67 个百分点；Live Parallel Multiple 与 Relevance 分别增加 12.50 与 18.75 个百分点。然而无适用工具任务在纯正例监督中缺少对应的停止目标，Non-Live Irrelevance 只有 1/240 道通过，Live Irrelevance 仅 5/120 道通过。多轮上所有 100 道都触发强制终止，表明输出工具调用的能力与根据工具结果适时停止的能力必须分开评估。
+
+\paragraph{定向微调改善了哪些问题？} Targeted 加入无调用负样本后，360 道无适用工具题中的误调用从 56 例降至 38 例；Live 并行多调用也多答对了 5 道题。相比 Generic，Targeted 的多轮强制终止从 100 例降至 1 例，说明多轮结束示范可能帮助模型适时停止。不过，它的多轮完成率仍比基线低 3 个百分点。ToolACE 中常见的是一次查询后给出总结，而 BFCL 多轮任务可能要求连续执行 4--6 步状态机或文件系统操作，二者存在难度和场景差异。参数值错误由 99 例降至 90 例，但顶层日志中的可选参数漏填从 8 例增至 49 例。在另一个包含 1,260 道可调用题的统计范围内，未输出调用的题目从 26/1,260 增至 40/1,260，其中 Live Simple 有 16/100 道未调用。这一统计与后文基于 1,410 道 AST 题、合并零调用和解析失败的统计方式不同。
+
+\begin{table}[!htb]
+\centering\caption{初始微调的代表性错误与终止行为（顶层评分日志）}\label{tab:sft_errors}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+诊断项 & Baseline & Generic & Targeted\\\midrule
+wrong\_call\_count（顶层） & 83 & 38 & --\\
+missing\_optional（顶层） & 8 & 29 & 49\\
+param\_value\_error & 99 & -- & 90\\
+可调用题零调用（1,260 道） & 26 & -- & 40\\
+无关题误调用（360 道） & 56 & 354 & 38\\
+多轮强制终止（100 道） & -- & 100 & 1\\
+\bottomrule\end{tabular}
+\tabnote{短横线表示未统计该项数据。这里使用顶层评分日志，区别于后续展开嵌套错误后的统计。}
+\end{table}
+
+\FloatBarrier
+\subsection{微调后切换思考模式的表现}
+为了判断非思考模式下训练的模型是否仍能正常使用思考模式，我们在相同的 326 道题上比较 Baseline 与 Targeted 的两种推理模式。表~\ref{tab:crosscount} 给出各类别的正确题数，表~\ref{tab:crossmetric} 给出进一步的诊断指标。
+
+\begin{table}[!htb]
+\centering\caption{326 道配对子集：微调前后两种推理模式的正确数}\label{tab:crosscount}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+类别 & 题数 & 基线非思考 & 基线思考 & Targeted 非思考 & Targeted 思考\\\midrule
+simple\_python & 40 & 36 & 39 & 31 & 27\\
+multiple & 40 & 35 & 36 & 33 & 25\\
+parallel & 40 & 30 & 34 & 29 & 25\\
+parallel\_multiple & 40 & 36 & 32 & 35 & 21\\
+irrelevance & 40 & 38 & 36 & 39 & 34\\
+live\_simple & 30 & 21 & 25 & 18 & 13\\
+live\_multiple & 40 & 24 & 29 & 20 & 15\\
+live\_irrelevance & 40 & 32 & 29 & 36 & 31\\
+live\_relevance & 16 & 13 & 13 & 13 & 13\\
+合计 & 326 & 265 & 273 & 254 & 204\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\caption{思考模式下的微调前后诊断结果}\label{tab:crossmetric}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+指标 & Baseline Think & Targeted Think\\\midrule
+326 题总正确率 & 83.74\% & 62.58\%\\
+Live AST（70 道） & 77.14\% & 40.00\%\\
+Irrelevance（宏平均） & 81.25\% & 81.25\%\\
+输出可解析率 & 97.39\% & 84.35\%\\
+工具选择正确率 & 94.78\% & 65.22\%\\
+参数正确率（选对工具） & 89.45\% & 84.00\%\\
+不必要调用率 & 18.75\% & 18.75\%\\
+平均输出 token & 375.3 & 327.7\\
+\bottomrule\end{tabular}
+\end{table}
+
+非思考 Targeted 切换到思考模式后仅正确 204/326 道。其思考模式下可解析率为 84.35\%，Live AST 为 40.00\%，同模式基线分别为 97.39\% 和 77.14\%。日志记录到未闭合的思考标签。现有结果表明该适配器的表现依赖推理模式，双模式训练能否修复这一差距仍待实验验证。
+
+因此，如果希望微调后仍能在两种推理模式下部署，需要将含完整思考标签的轨迹纳入训练或设计按需触发策略；这些属于后续待验证的训练方案，而非当前实验已经证明有效的修复方法。
+\FloatBarrier
+\section{自主深入探索（作业 3.3）}
+\subsection{问题提出与研究动机}
+初始监督微调（SFT）产生了两类变化：Generic 改善工具选择和部分拆分能力，却几乎总在无关题上调用；Targeted 能减少误调用，单轮 AST 反而下滑。为定位原因，本节先展开并行评分日志中嵌套的具体报错，再检验负样本比例与参数完整性，最后使用推理端扰动和逐题复核区分能力变化与评分影响。
+
+\begin{table}[!htb]
+\centering\caption{三组模型的详细错误分类（1,410 道 AST）}\label{tab:motivation}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+模型 & 总错误 & 漏填可选参 & 零调用/解析失败 & 有调用但拆分错误\\\midrule
+Baseline & 281 & 12 & 27 & 56\\
+Generic & 280 & 42 & 5 & 33\\
+Targeted & 352 & 80 & 45 & 36\\
+\bottomrule\end{tabular}
+\end{table}
+
+查看并行调用匹配失败（\code{cannot\_find\_match}）中的详细错误后，我们发现其中不少问题其实是可选参数漏填。与 Baseline 相比，Targeted 总错误数增加了 71 例，其中可选参数漏填增加 68 例，没有调用或解析失败增加 18 例，两类错误合计增加 86 例；真正的多调用拆分错误反而减少 20 例。因此，即使总体分数下降，模型也可能在部分工具使用能力上取得进步。接下来的四项实验分别分析负样本比例、可选参数填写、面对干扰工具的表现，以及自动评分是否准确。
+
+\begin{table}[!htb]
+\centering\caption{自主探索的研究设计与数据范围}\label{tab:explore}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}YY@{}}\toprule
+实验 & 实验内容 & 评价范围\\\midrule
+一：负例比例 & 保持正样本来源配比和训练预算；比较 0/10/25\% & 13 类，1,786 道；Bootstrap 与 McNemar\\
+二：参数完整性 & 检查两种训练数据；比较未筛选与筛选的约 10\% 组 & Calibrated 完整 17 类，1,886 道\\
+三：压力测试 & 函数名混淆、增加候选工具乱序；缺必填参数 & 120 道 AST、81 道缺参；5 模型\\
+四：评分复核 & 所有官方判错逐题复核并跨类检查 & 6 模型各 100 道，共 197 条报错\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\subsection{实验一：负样本比例与调用决策}
+\subsubsection{训练数据组成与错误分类}
+Neg0 和 Neg10 采用相同的正样本来源配比：xLAM 复杂调用、ToolACE 多轮、ToolACE 单轮为 \(8:4:3\)。前者不包含专门的不调用负样本，后者实际包含 304 条负样本（计划为 10\%），负例来源按约 \(1:1\) 混合 ToolACE 原生无调用和 xLAM 工具替换难负例。按照计划比例，Neg0 的三类正样本约为 1,600、800、600 条，Neg10 则约为 1,440、720、540 条，另配约 300 条负例。计划数量与长度过滤后的实际训练规模分开记录。Generic 也不含专门的不调用负样本，但正样本为纯 xLAM。Neg0 包含 413 条 ToolACE 多轮任务结束时的文本回复，即模型在提供工具的上下文中可以学习生成不含调用的回复。由于同一对照还改变了复杂调用和其他轨迹的组成，结束任务的示范是否具有独立作用尚未分离。
+
+Targeted 实际包含 756/3,000 条负样本，约占 25\%，正样本来源比例也接近 \(8:4:3\)。但它与 Neg0、Neg10 的构造代码和实际轨迹有所不同，因此 25\% 组主要用于观察趋势，而 Neg0 与 Neg10 是这里的主要对照。5\% 和 15\% 的比例尚无对应的模型评测结果，暂不作性能比较。
+
+\begin{table}[!htb]
+\centering\caption{实验一：正负样本名义比例及实际负样本数量}\label{tab:sweepdesign}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+项目 & Generic & Neg0 & Neg10 & Targeted\\\midrule
+计划负样本比例 & 0\% & 0\% & 10\% & 25\%\\
+xLAM 正向复杂调用 & 纯随机正例 & 1,600 & 1,440 & 1,200\\
+ToolACE 多轮正例 & 0 & 800 & 720 & 600\\
+ToolACE 单轮正例 & 0 & 600 & 540 & 450\\
+计划负样本 & 0 & 0 & 300 & 750\\
+实际构造负样本 & 0 & 0 & 304 & 756\\
+训练集构造规模 & 3,000 & 3,000 & 3,000 & 3,000\\
+\bottomrule\end{tabular}
+\tabnote{三类正样本来源的数字为按 8:4:3 配比计算的设计配额，不是精确构造或长度筛选后的日志。Targeted 实际正样本为 1,199、592、453 条；Generic 随机抽取 3,000 条正例。两类负样本计划各占一半。}
+\end{table}
+
+并行任务的评分日志常将具体参数错误归在 \code{cannot\_find\_match}（找不到匹配调用）之下。我们进一步查看其中的具体错误，将它们分类为漏填可选参数、没有调用或解析失败、已输出调用但数量或拆分不正确等。由于没有调用和解析失败合并计算，不能确定其中多少属于模型主动拒答。我们还单独统计了用户未提及却被模型填写的可选参数，这一类错误可能与其他类别重叠。
+
+\begin{table}[!htb]
+\centering\caption{单轮 AST 的详细错误分类（1,410 道题）}\label{tab:errors}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+模型 & 总错误 & 漏填可选参 & 零调用/解析失败 & 拆分错误 & 多填可选参\\\midrule
+基线 &281&12&27&56&15\\
+Generic &280&42&5&33&15\\
+Neg0 &274&35&4&36&13\\
+Neg10 &313&73&11&43&8\\
+Calibrated &299&40&9&45&21\\
+Targeted &352&80&45&36&6\\\bottomrule
+\end{tabular}
+\end{table}
+
+以 Targeted 为例，总错误比基线多 71 例，漏填可选参数增加 68 例，零调用或解析失败增加 18 例，两类合计净增 86 例。有调用但拆分错误减少 20 例，其他类别合计净增 5 例。这些错误的变化说明，总体准确率下降并不意味着每项能力都变差。80 例漏填可选参数中，parallel 的嵌套报错贡献 22 例。Generic 的拆分和零调用记录也减少，但漏填可选参数从 12 增加到 42 例，因此总体 AST 几乎未变。
+
+\subsubsection{评测结果与调用、拒答能力的取舍}
+\begin{table}[!htb]
+\centering\caption{主要单轮指标与相对于基线的配对检验}\label{tab:frontstats}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+模型 & All-AST（\%） & 95\% CI & \(p_{\text{AST}}\) & Irrel.（\%） & \(p_{\text{Irrel.}}\)\\\midrule
+基线 &80.07&[78.01, 82.13]&--&84.44&--\\
+Generic &80.14&[78.09, 82.20]&1.000&1.67&\( <10^{-6}\)\\
+Neg0 &80.57&[78.44, 82.62]&0.630&27.50&\( <10^{-6}\)\\
+Neg10 &77.80&[75.60, 79.93]&0.0185&83.61&0.664\\
+Calibrated &78.79&[76.67, 80.92]&0.171&74.17&\( <10^{-5}\)\\
+Targeted &75.04&[72.77, 77.31]&\( <10^{-5}\)&89.44&0.00091\\\bottomrule
+\end{tabular}
+\tabnote{All-AST 在 1,410 道题上计算，Irrel. 为 360 道无适用工具题的微平均正确率。两列 \(p\) 值均来自与基线的双侧精确 McNemar 检验。Calibrated 作为比较对象一并列出，其训练方法见实验二。}
+\end{table}
+
+\begin{figure}[!htb]
+\centering\figfile{fig1_tradeoff}
+\caption{单轮调用与不调用判断的取舍，以及四类错误计数。左图误差棒表示基于测试题重抽样计算的 95\% 置信区间。Neg0 与 Neg10 采用相同的正样本来源配比，Targeted 单列为趋势参照。右图零调用与解析失败合并，多填可选参数的错误数为独立诊断项。}\label{fig:tradeoff}
+\end{figure}
+
+Neg0 到 Neg10 的 Irrelevance 改善 56.11 个百分点（99/360 至 301/360）；All-AST 下降 2.77 个百分点（1,136/1,410 至 1,097/1,410）。同时，零调用或解析失败从 4 增至 11 例，漏填可选参数从 35 增至 73 例。与基线相比，Neg10 在 Irrelevance 上只少答对 3 道题（\(p=0.664\)），但 All-AST 的原始分数较低（\(p=0.0185\)）。拒答率的差异不显著，但不能据此断言两组表现相同。Targeted 在 Irrelevance 上高于基线 5.00 个百分点，但它还改变了数据构造。因此 \(0\%\) 到 \(10\%\) 的对照可用于描述本实验设定下的取舍，\(25\%\) 点用于提供额外观察。
+
+如果希望 All-AST 和 Irrelevance 两项指标都尽量高，就需要观察两者之间的取舍。在六个模型中，Neg0、Baseline 和 Targeted 构成观测到的帕累托前沿：没有其他模型能够同时在两项指标上不低于其中任意一个，并至少有一项更高。Neg0 的调用准确率较高，Targeted 的拒答率较高，Baseline 介于二者之间。Baseline 在两项指标上都高于 Neg10。因此，虽然 10\% 负样本相比 0\% 明显改善拒答，但不能认为它就是最优比例；还需要测试更多配比并重复训练。
+
+
+\begin{table}[!htb]\centering
+\caption{Non-Live 与 Live AST 的分项结果（\%）}
+\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+模型 & Non-Live 官方四组等权 & Non-Live 微平均 [95\% CI] & Live 微平均 [95\% CI]\\\midrule
+基线 &80.94&83.91 [81.7, 86.0]&63.08 [57.3, 68.9]\\
+Generic &80.94&83.13 [81.0, 85.3]&66.92 [61.2, 72.3]\\
+Neg0 &82.42&84.26 [82.2, 86.4]&64.23 [58.5, 70.0]\\
+Neg10 &79.56&80.78 [78.5, 83.0]&64.62 [58.9, 70.4]\\
+Calibrated &79.98&82.61 [80.4, 84.8]&61.92 [56.2, 67.7]\\
+Targeted &77.19&78.52 [76.2, 80.9]&59.62 [53.5, 65.4]\\\bottomrule
+\end{tabular}
+\tabnote{置信区间保留计算时的精度。Non-Live 与 Live AST 的微平均分母分别为 1,150 与 260 道题。}
+\end{table}
+
+\begin{table}[!htb]
+\centering\caption{实验一：13 类单轮逐项对照（\%）}\label{tab:sweepclass}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+类别 & 评测/全量 & Baseline & Generic & Neg0 & Neg10 & Targeted\\\midrule
+simple\_python & 400/400 & 92.25 & 89.25 & 89.50 & 84.75 & 82.25\\
+simple\_java & 100/100 & 63.00 & 60.00 & 65.00 & 62.00 & 62.00\\
+simple\_javascript & 50/50 & 66.00 & 54.00 & 62.00 & 64.00 & 56.00\\
+multiple & 200/200 & 92.50 & 93.00 & 90.50 & 89.00 & 88.50\\
+parallel & 200/200 & 82.00 & 81.00 & 85.00 & 80.00 & 76.00\\
+parallel\_multiple & 200/200 & 75.50 & 82.00 & 82.00 & 79.00 & 77.50\\
+irrelevance & 240/240 & 86.25 & 0.42 & 31.25 & 87.08 & 92.50\\
+live\_simple & 100/258 & 65.00 & 69.00 & 67.00 & 71.00 & 62.00\\
+live\_multiple & 120/1,053 & 62.50 & 64.17 & 61.67 & 59.17 & 55.00\\
+live\_parallel & 16/16 & 62.50 & 68.75 & 56.25 & 68.75 & 50.00\\
+live\_parallel\_multiple & 24/24 & 58.33 & 70.83 & 70.83 & 62.50 & 79.17\\
+live\_irrelevance & 120/884 & 80.83 & 4.17 & 20.00 & 76.67 & 83.33\\
+live\_relevance & 16/16 & 81.25 & 100.00 & 93.75 & 81.25 & 81.25\\
+\bottomrule\end{tabular}
+\tabnote{Non-Live 与 Live 的 Irrelevance 分开列出；16 道 Relevance 不属于 1,410 道 AST 与 360 道 Irrelevance。}
+\end{table}
+
+\paragraph{为什么 Neg0 不含负样本也能改善拒答？} 虽然两组都没有专门的不调用负样本，Generic 的 Irrelevance 微平均仅 1.67\%，而 Neg0 为 27.50\%，且 Neg0 的 Non-Live 官方四组等权 AST（82.42\%）超过基线 1.48 个百分点。它的 \code{simple\_java}、\code{parallel}、\code{parallel\_multiple} 分别为 65.00\%、85.00\%、82.00\%，可解析率为 99.72\%。Neg0 含有 413 条工具返回结果后的文本总结，可能使模型保留不调用行为，而非学习了完整的无适用工具判断。不过，Neg0 同时改变了数据来源，还不能单独确认文本总结的作用。
+ 
+\paragraph{加入负样本后，模型会不会变得过于保守？} 三组训练数据的可选参数填充率都在 70.1\%--72.0\% 左右，但负样本比例从 0\% 增加到 10\% 和 25\% 时，漏填可选参数的错误数分别为 35、73、80 例，没有调用或解析失败的错误数为 4、11、45 例，而过填未提及参数的错误数从 13 降至 8、6 例。这说明负样本比例增加后，模型不但更少调用工具，也可能更倾向于省略参数。我们将这一现象称为保守倾向的扩展，但目前还不能证明它的具体成因。10\% 组在 Live Simple 上达到 71\%（基线为 65\%），整体 AST 准确率却下降了，因此仍需考虑拒答和正常调用能力的平衡。
+\FloatBarrier
+\subsection{实验二：可选参数约定与数据筛选}
+\subsubsection{训练数据检查与筛选规则}
+函数 schema 中的「可选」指可以省略该字段，而用户一旦指定相应约束，省略就可能改变调用语义。例如，\code{simple\_python\_67} 要找一只体型小的绿鸟，Targeted 省略了 \code{size="small"}。类似的用户约束还包括 \code{simple\_python\_35} 的营业至晚上 11 点、\code{parallel\_5} 的按评分排序，以及 \code{parallel\_13} 的 95\% 置信水平。Live 多工具题还观察到「便宜」对应的 \code{price\_range} 和「动作片」对应的 \code{genre} 被省略。
+
+\begin{table}[!htb]
+\centering\caption{公开数据与训练组的参数字段覆盖统计}\label{tab:audit_train}
+\small\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+数据 & 含可选参调用 & 可选参填充率 & 可选参全未填 & 必填参填充率\\\midrule
+xLAM（schema 校验通过） &76,306&78.50\%&1.46\%&99.24\%\\
+ToolACE（解析通过） &6,598&42.01\%&39.03\%&100.00\%\\
+Neg10 训练集 &--&71.96\%&--&约 99.5\%\\
+Calibrated 训练集 &--&97.89\%&--&约 100\%\\\bottomrule
+\end{tabularx}
+\tabnote{参数字段填充率为已填写的参数字段数除以 schema 定义的相应字段数。全部可选参数未填的比例以含可选参数的调用为分母。填充率描述标注习惯，不判断每个字段是否有用户依据。}
+\end{table}
+
+ToolACE 中 39.03\% 的含可选参数的调用没有填写任何可选参数，为 xLAM 对应比例的约 26.7 倍。为检验这种标注习惯能否通过数据筛选改变，在 Neg10 的训练数据配比上构造 Calibrated。xLAM 正例需通过 schema 校验并填齐可选参数，ToolACE 调用步需没有可选参数或至少填一半，ToolACE 的多轮任务结束时的文本回复仍可进入候选池。筛选依据训练样例自身的 schema 和标注，不针对表中的 BFCL 错例修改规则。
+
+\begin{table}[!htb]
+\centering\caption{典型用户约束被遗漏的可选参数案例}\label{tab:optionalcases}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}YY@{}}\toprule
+题目 ID & 用户明确提出的约束 & 漏填字段\\\midrule
+\code{simple\_python\_35} & 至少营业至晚上 11 点 & \code{operating\_hours}\\
+\code{simple\_python\_67} & 一只小型绿鸟 & \code{size="small"}\\
+\code{parallel\_5} & 按评分排序 & \code{sort\_by\_rating}\\
+\code{parallel\_13} & 95\% 置信区间 & \code{confidence\_level}\\
+\code{live\_multiple\_281-128-4} & 便宜的素食 & \code{price\_range}\\
+\code{live\_multiple\_361-134-6} & 动作电影 & \code{genre}\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{table}[!htb]
+\centering\caption{实验二：参数完整性筛选的实验设置}\label{tab:filterdesign}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}p{.3\linewidth}YY@{}}\toprule
+控制项 & Neg10 & Calibrated\\\midrule
+计划负样本占比 & 10\% & 10\%\\
+正样本来源配比 & 8:4:3 & 8:4:3\\
+构造集规模 & 3,000 train + 200 valid & 3,000 train + 200 valid\\
+可选参数完整性筛选 & 关闭 & 开启（opt\_complete\_filter=True）\\
+xLAM 调用 & schema 校验 & schema 合法且无可选参数遗漏\\
+ToolACE 调用 & 原有样本规则 & 无可选参数或填充至少 50\%\\
+ToolACE 结束时的文本回复 & 保留 & 保留\\
+实际负样本/结束时的文本回复 & 304 / 373 & 297 / 425\\
+实际监督 token 数 & 78,123 & 81,761\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsubsection{参数填写与多轮任务结果}
+\begin{table}[!htb]
+\centering\caption{实验二：参数完整性筛选前后的单轮性能及错误变化}\label{tab:filterresults}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+指标 & Neg10 & Calibrated & 差值\\\midrule
+Non-Live AST 官方等权（\%） & 79.56 & 79.98 & +0.42\\
+Non-Live micro（\%） & 80.78 & 82.61 & +1.83\\
+Live AST micro（\%） & 64.62 & 61.92 & -2.70\\
+All-AST micro（\%） & 77.80 & 78.79 & +0.99\\
+Irrelevance micro（\%） & 83.61 & 74.17 & -9.44\\
+simple\_python（\%） & 84.75 & 89.75 & +5.00\\
+parallel（\%） & 80.00 & 82.00 & +2.00\\
+parallel\_multiple（\%） & 79.00 & 79.50 & +0.50\\
+live\_relevance（\%） & 81.25 & 87.50 & +6.25\\
+漏填可选参数的错误数（例） & 73 & 40 & -33\\
+漏填必填参数的错误数（例） & 10 & 3 & -7\\
+多填未提及可选参数数（例） & 8 & 21 & +13\\
+参数值错误（例） & 92 & 112 & +20\\
+零调用/解析错（例） & 11 & 9 & -2\\
+调用拆分错误（例） & 43 & 45 & +2\\
+\bottomrule\end{tabular}
+\tabnote{准确率差值为百分点，错误计数为例数。Calibrated 的 Non-Live micro 与 Baseline 比较 McNemar p=0.180；不是 Neg10 与 Calibrated 的直接配对检验。}
+\end{table}
+
+Calibrated 的单轮漏填可选参数由 73 降至 40 例（少 33 例，约 45.2\%），漏填必填参数由 10 降至 3 例。与此同时，多填可选参数从 8 增至 21 例，参数值错误从 92 增至 112 例。也就是说，筛选后模型更愿意填写可选参数，这既可能补上用户要求，也可能填入不需要的值。改善主要体现在 \code{simple\_python}（84.75\% 至 89.75\%）以及 Non-Live AST 微平均（80.78\% 至 82.61\%），Live AST 微平均由 64.62\% 降至 61.92\%，Irrelevance 微平均由 83.61\% 降至 74.17\%。表~\ref{tab:errors} 中 Calibrated 仍比基线多 28 例漏填可选参数，筛选带来的改善应相对于 Neg10 理解。
+
+筛选后，实际负样本数由 304 变为 297 条，多轮结束文本由 373 增至 425 条，累计用于计算训练损失的 token 由 78,123 增至 81,761。这意味着，即使两组设计的负样本比例相同，模型在训练时接触的正、负样本 token 数量也可能不同。目前只有全部样本的 token 总数，无法判断增加的 3,638 个 token 是否都来自正例，也无法直接计算正负样本分别对模型更新产生多大影响。因此，正例变长是否削弱了负例的训练效果，还需要进一步验证。
+
+\begin{figure}[!htb]
+\centering\figfile{fig2_data_multiturn}
+\caption{可选参数字段覆盖与同题多轮完成率。左图比较公开数据审计和两组构造训练集。右图每个多轮子类为 25 道，合计 100 道，Neg10 缺少多轮评测记录。}\label{fig:calib}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\caption{实验二：多轮四类任务完成情况（\%）}\label{tab:filtermt}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+类别（各 25 道） & Baseline & Generic & Targeted & Calibrated\\\midrule
+multi\_turn\_base & 4.00 & 0.00 & 4.00 & 12.00\\
+multi\_turn\_miss\_func & 0.00 & 0.00 & 0.00 & 8.00\\
+multi\_turn\_miss\_param & 12.00 & 0.00 & 8.00 & 12.00\\
+multi\_turn\_long\_context & 12.00 & 0.00 & 4.00 & 16.00\\
+宏平均 & 7.00 & 0.00 & 4.00 & 12.00\\
+\bottomrule\end{tabular}
+\tabnote{Neg0 与 Neg10 尚无多轮评测记录，故不纳入此表；Calibrated 对基线的 100 题 McNemar p=0.0625。}
+\end{table}
+
+\begin{table}[!htb]
+\centering\caption{多轮终止错误及空回复（100 道）}\label{tab:filtermtfail}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+错误 & Baseline & Generic & Targeted & Calibrated\\\midrule
+中途空回复 & 19 & -- & 28 & 9\\
+强制终止 & -- & 100 & 1 & 3\\
+\bottomrule\end{tabular}
+\tabnote{-- 表示无对应日志计数。}
+\end{table}
+
+在 100 道多轮题中，Calibrated 从基线的 7 道增至 12 道。四类正确数分别由 \(1,0,3,3\) 变为 \(3,2,3,4\)，其中缺参类别持平；缺工具类别增加 2 道。在相同题目上的配对比较中，5 道由错变对、0 道由对变错，双侧 \(p=0.0625\)，高于常用的 0.05 阈值。中途空回复记录从基线 19 例、Targeted 28 例降至 9 例，Calibrated 强制终止 3 例。终止行为和参数完整性均可能影响完成率。由于 Neg10 缺少多轮结果，当前无法单独估计筛选造成的多轮变化。
+
+参数修复并非在所有 Live 指标上均有收益。表~\ref{tab:calibclass} 列出两组训练方案的完整单轮逐项结果。相较 Neg10，Calibrated 的 \code{live\_simple} 官方分数由 71\% 降至 69\%，这为后续检查基准评分局限提供了直接动机。
+
+\begin{table}[!htb]
+\centering\caption{实验二：13 类单轮成绩对照（\%）}\label{tab:calibclass}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+类别 & 题数/全量 & Baseline & Neg10 & Calibrated\\\midrule
+simple\_python & 400/400 & 92.25 & 84.75 & 89.75\\
+simple\_java & 100/100 & 63.00 & 62.00 & 60.00\\
+simple\_javascript & 50/50 & 66.00 & 64.00 & 54.00\\
+multiple & 200/200 & 92.50 & 89.00 & 90.50\\
+parallel & 200/200 & 82.00 & 80.00 & 82.00\\
+parallel\_multiple & 200/200 & 75.50 & 79.00 & 79.50\\
+irrelevance & 240/240 & 86.25 & 87.08 & 75.83\\
+live\_simple & 100/258 & 65.00 & 71.00 & 69.00\\
+live\_multiple & 120/1,053 & 62.50 & 59.17 & 56.67\\
+live\_parallel & 16/16 & 62.50 & 68.75 & 68.75\\
+live\_parallel\_multiple & 24/24 & 58.33 & 62.50 & 54.17\\
+live\_irrelevance & 120/884 & 80.83 & 76.67 & 70.83\\
+live\_relevance & 16/16 & 81.25 & 81.25 & 87.50\\
+\bottomrule\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{实验三：工具变化与缺少参数时的压力测试}
+\subsubsection{测试设计}
+在基线、Generic、Targeted、Neg10 和 Calibrated 五个模型上，我们使用相同的 120 道分层抽样 AST 题（种子 42），包括 \code{simple\_python}、\code{multiple} 和 \code{live\_simple} 各 40 道组成。第一种变化是将候选函数名替换为不含功能信息的标识 \code{api\_fn\_XX}，保留工具功能描述和参数定义，评分前再还原函数名。第二种变化是在候选列表中加入 3 个或 6 个无关工具，并打乱工具顺序。由于加入干扰工具和乱序同时进行，尚不能分别判断两者的影响。名称替换实验主要考察模型是否能根据工具描述而非函数名来选择工具。
+
+第二项测试选取 \code{multi\_turn\_miss\_param} 中标准答案在首轮不调用工具的 81 道题。这些题有合适的工具，但用户尚未提供必要信息，模型应该先针对缺失的参数进行追问。实验统计的是没有检测到工具调用的比例，其中也可能包括空回复或解析失败。因此，该比例只能反映模型是否暂缓了调用，不能直接代表正确追问率。
+
+\begin{table}[!htb]
+\centering\caption{实验三：压力测试的条件与评价目标}\label{tab:probe_design}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}YY@{}}\toprule
+条件 & 设计 & 考查的能力\\\midrule
+Original & 保持原题及候选工具，120 道 & 原始准确率与工具选择率\\
+Obfuscated names & 使用 api\_fn\_00 等中性 ID，清除描述中的原名泄露，评分前反向映射 & 工具描述及 schema 理解，是否依赖函数名\\
++3 / +6 干扰工具 & 从非选中样本工具池注入词面无重叠无关候选，并随机乱序 & 在更大工具目录中的选择稳定性\\
+Missing required parameter & 81 道参考首轮无调用的官方多轮缺参题 & 工具适用但信息不足时是否暂缓调用\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{table}[!htb]\centering
+\caption{压力测试结果（\%）。前四行依次为 AST 准确率 / 工具选择率}\label{tab:stress}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+条件 & 基线 & Generic & Targeted & Neg10 & Calib.\\\midrule
+原始（120 道） &83.33 / 95.00&85.00 / 98.33&74.17 / 90.83&83.33 / 97.50&81.67 / 97.50\\
+函数名混淆 &78.33 / 90.00&79.17 / 95.00&70.83 / 86.67&75.83 / 93.33&77.50 / 95.00\\
++3 干扰并乱序 &84.17 / 96.67&86.67 / 97.50&75.00 / 90.00&80.00 / 95.00&85.00 / 97.50\\
++6 干扰并乱序 &79.17 / 90.83&86.67 / 100.00&75.83 / 91.67&78.33 / 94.17&82.50 / 98.33\\\midrule
+缺参未检出调用率 &45.68&1.23&39.51&28.40&19.75\\
+缺参未检出调用数 &37/81&1/81&32/81&23/81&16/81\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{对工具选择与调用时机的不同影响}
+更换函数名后，五组 AST 准确率均下降，降幅约 3.33 至 7.50 个百分点。Generic 与 Calibrated 的工具选择率并列 95.00\%，基线为 90.00\%。这说明即便丢失名称线索，保留下来的描述和 schema 仍足以支持许多工具选择。注入 6 个干扰工具并打乱顺序时，基线 AST 正确数从 100 降至 95，Calibrated 从 98 增至 99。此时工具选择率分别为 90.83\% 与 98.33\%，Generic 为 100.00\%。这些结果仅针对本次选取的题目与工具，还不能说明模型面对功能高度相似的工具时也能保持同样的准确率。
+
+\begin{figure}[!htb]
+\centering\figfile{fig3_stress}
+\caption{候选工具变化及两种调用决策的测试结果。左图为 120 道题的 AST 准确率。右图两项使用不同题集与不同评分标准，缺参列表示未检出调用，包含可能的澄清、沉默和解析失败。}\label{fig:stress}
+\end{figure}
+
+在 360 道无适用工具题中，Targeted 的正确拒答率高于基线（89.44\% 对 84.44\%）；但在 81 道有合适工具却缺少参数的题中，Targeted 暂缓调用的比例反而低于基线（39.51\% 对 45.68\%）。Generic、Neg10、Calibrated 在缺参题上的对应比例分别为 1.23\%、28.40\%、19.75\%。这说明判断工具是否适用和判断参数是否齐全是两种不同的能力，不能只用一个拒答指标衡量。由于我们没有逐条确认追问内容是否正确，也不能把所有检测到调用的情况都当作参数编造，或据此证明两种能力在统计上相互独立。
+
+\begin{table}[!htb]
+\centering\caption{两种不应直接调用工具的情况对照}\label{tab:two_boundaries}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+模型 & 无适用工具（\%） & 正确数/360 & 缺参未检测调用（\%） & 未调用数/81\\\midrule
+Baseline & 84.44 & 304/360 & 45.68 & 37/81\\
+Generic & 1.67 & 6/360 & 1.23 & 1/81\\
+Targeted & 89.44 & 322/360 & 39.51 & 32/81\\
+Neg10 & 83.61 & 301/360 & 28.40 & 23/81\\
+Calibrated & 74.17 & 267/360 & 19.75 & 16/81\\
+\bottomrule\end{tabular}
+\tabnote{两个指标使用不同题集。缺参未检出调用并非严格的正确追问率；需进一步检查自然语言响应。}
+\end{table}
+
+从训练数据来看，无适用工具的负样本教模型识别用户需求与工具功能不匹配的情形。但缺参题不同：工具确实可以完成任务，只是用户还没有给齐必要信息。如果模型只要发现工具与用户需求匹配就立即调用，就容易在缺参题上出错。这提示训练时应明确增加「工具适用但必要信息缺失」的追问示范，并验证补充参数之后是否能恢复调用。
+\FloatBarrier
+
+\subsection{实验四：官方判错结果的逐题复核}
+\subsubsection{范围与判定规则}
+在相同的 100 道 Live Simple 题上，六种模型共被官方评分器判错 197 次，涉及 46 道不同题目。我们根据题目 ID 和具体错误对这些输出进行复核，区分两类可能被误判的情况（实际合理的调用被判为错误，即假阴性）和三类真实错误，详见表~\ref{tab:audit_live}。复核后的准确率计算方法为：（官方判对题数加复核后认为合理的题数）除以 100。这里仅复核官方判错的输出，未再次检查官方判对的题目，所以复核结果与原始 BFCL 成绩同时保留。
+
+\begin{table}[!htb]
+\centering\caption{六组模型的 \code{live\_simple} 判错结果复核明细（每组 100 道）}\label{tab:audit_live}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+ &官方&官方&\multicolumn{2}{c}{复核判对（假阴性）}&\multicolumn{3}{c}{复核后仍判错}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-8}
+模型&准确率&判错数&Schema/标注&字符串&零调/解析&漏指定参&语义/值\\\midrule
+基线 &65\%&35&6&6&9&4&10\\
+Generic &69\%&31&8&6&1&5&11\\
+Neg0 &67\%&33&7&6&0&6&14\\
+Neg10 &71\%&29&6&5&3&5&10\\
+Calibrated &69\%&31&9&7&3&4&8\\
+Targeted &62\%&38&3&7&17&5&6\\\midrule
+合计 &--&197&39&37&33&29&59\\\bottomrule
+\end{tabular}
+\tabnote{六组的复核后准确率依次为 77\%、83\%、80\%、82\%、85\% 和 72\%。各组复核后认为合理的调用占官方判错的比例依次为 34.3\%、45.2\%、39.4\%、37.9\%、51.6\% 和 26.3\%。}
+\end{table}
+
+\begin{table}[!htb]
+\centering\caption{实验四：官方准确率、假阴性比例与复核后语义准确率}\label{tab:auditranking}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+模型 & 原始准确率 & 假阴性/报错 & 占报错比例 & 复核后准确率 & 变化（pp）\\\midrule
+Baseline & 65\% & 12/35 & 34.3\% & 77\% & +12\\
+Generic & 69\% & 14/31 & 45.2\% & 83\% & +14\\
+Neg0 & 67\% & 13/33 & 39.4\% & 80\% & +13\\
+Neg10 & 71\% & 11/29 & 37.9\% & 82\% & +11\\
+Calibrated & 69\% & 16/31 & 51.6\% & 85\% & +16\\
+Targeted & 62\% & 10/38 & 26.3\% & 72\% & +10\\
+\bottomrule\end{tabular}
+\tabnote{每组 100 道。按复核后判为合理的 76 条失败记录计，总计 76/197（约 38.6\%）。人工复核仅覆盖官方判错记录。}
+\end{table}
+
+\begin{figure}[!htb]
+\centering\figfile{fig4_audit}
+\caption{Live Simple 失败记录的错误分类和评分次序变化。左图每组柱高为原始判错总数。右图中 Calibrated 与 Neg10 的相对次序随评分标准翻转，两种成绩均以各组 100 道题为分母。}\label{fig:auditlive}
+\end{figure}
+
+\subsubsection{典型案例与交叉复核}
+\begin{table}[!htb]
+\centering\caption{可回查案例及判定依据}\label{tab:cases}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}YY@{}}\toprule
+题目 ID（Live Simple） & 输出与参考冲突 & 复核判断\\\midrule
+\code{141-94-0} 等 & \code{unit} 枚举仅有 \code{seconds}、\code{milliseconds}，默认值却为 \code{N/A}。参考接受空值或 \code{N/A} & Calibrated 填 \code{seconds} 被判错，同系列涉及 7 道题。标注和 schema 存在冲突，实际 API 是否接受仍待测\\
+\code{42-17-2} & 韩语请求空调除湿，各组填 \code{AIR\_DRY}，参考接受空值或 \code{COOL} & 复核将除湿与制冷的错配列为参考标注问题\\
+\code{13-3-9} & 模型给出“上海, China”，参考允许“Shanghai, China”或“上海, 中国” & 复核认为表达指向同一地点，后端对该混合语言格式的容忍度需要实测\\
+\code{59-28-0}、\code{70-34-0} & 基线分别填写用户未给出的日期 2023-10-15、2023-09-25 & 判为真实的参数值错误。实验结果显示五个 SFT 组均修复这两例\\
+\code{185-110-0} & 用户指定明天，基线填写当天 & 日期计算错误，维持原判 \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htb]
+\centering\caption{其他 Live Simple 假阴性及真实错误案例}\label{tab:othercases}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}YY@{}}\toprule
+题目 ID & 模型输出或问题 & 复核解释\\\midrule
+\code{183-108-0} / \code{184-109-0} & 几乎相同的曼谷保洁查询；参考仅在其中一题允许 Bangkok & 同类参考值不一致\\
+\code{26-6-0} & 忠实保留用户给出的邮编 94704 & 参考匹配造成潜在误判\\
+\code{138-91-0} & UTC 时间带 Z 与不带 Z 的写法 & 伦敦 11 月 GMT 为 UTC+0；语义等价仍需实际 API 验证\\
+\code{239-125-2} & Spotify 查询 track:Shape of You；参考额外要求歌手名 & 参考要求用户未给出的字段\\
+\code{174-100-0}、\code{176-102-0} & Baseline 未调用泰语请求所需的工具 & 真实漏调用错误\\
+\bottomrule\end{tabularx}
+\end{table}
+
+社区函数 \code{cmd\_controller.execute} 的时间单位枚举与参考值冲突涉及七题：141-94-0、144-95-1、150-95-7、151-95-8、153-95-10、154-95-11、157-95-14。记录显示 Calibrated 合法枚举的选择反而触发自动判错，而 Neg10 在其中三题省略了对应可选字段，因而绕过部分争议。这个例子展示了完整性筛选可能改变与基准标注习惯的匹配程度，不能把官方分数变化全部归于模型语义能力。
+
+原始评分下，Neg10 以 71\% 高于 Calibrated 的 69\%。经同一复核规则复核，Calibrated 为 85\%，Neg10 为 82\%，基线为 77\%。Calibrated 增加 16 道被接受的输出，其中 9 道归为 schema 或标注问题，7 道归为刚性字符串匹配问题。该结果反映模型排序会随判定标准变化。枚举系列属于同类问题重复出现，不能把 7 道视为 7 个独立的测量机制。
+
+为了判断这种评分问题是否也会出现在其他类别中，我们进一步检查了基线在 Live Multiple 上的 22 条字符串值错误。其中 10/22（45.5\%）可能属于评分问题，8 条涉及地名是否包含国别后缀；另有一题用户说“今天”，参考答案却采用固定的绝对日期。由于这次只检查基线的部分错误，暂时不能推断其他类别的整体误判率。复核也没有进行独立盲审一致性检验，因此仍需将语义合理、符合 schema 及真实工具执行成功分开衡量。
+
+\FloatBarrier
+\section{开放式讨论（作业 3.4）}
+\subsection{从五个方面判断能力是否增强}
+\begin{table}[!htb]
+\centering\caption{五项能力的增强证据及局限}
+\small\begin{tabularx}{\linewidth}{@{}p{.15\linewidth}YY@{}}\toprule
+维度 & 能力改善的证据 & 仍存在的问题\\\midrule
+调用格式 & Neg0、Generic、Calibrated 可解析率分别为 99.72\%、99.65\%、99.36\%，高于基线的 98.09\% & Targeted 跨到思考模式后可解析率为 84.35\%。解析成功只保证能提取结构\\
+调用语义 & Generic 的工具选择率提升 2.97 个百分点。Targeted 在无适用工具题上减少误调用 & JavaScript 各 SFT 组均低于基线。可选参数漏填减少时，过填可能增加，缺参未检出调用率在所测 SFT 组中均下降\\
+任务完成 & Calibrated 的多轮正确数由基线的 7 升到 12，失败项复核标准下的 Live Simple 为 85\% & 多轮配对 \(p=0.0625\)，且完成率仍低。复核未执行真实 API，也未复核官方判对项\\
+泛化能力 & 增加 6 个干扰并乱序时，Generic 与 Calibrated 的工具选择率为 100.00\%、98.33\% & 名称混淆使所有模型的 AST 下降。扰动结果来自固定候选和题目，顺序变化与工具数量增加未单独控制\\
+资源效率 & LoRA 约训练 996 万参数，峰值 6.64 至 7.27 GB。非思考 SFT 平均输出 53.9 至 58.4 token/题，基线为 62.4 & 训练记录跨不同运行条件。端到端时延还包含提示处理和工具执行，需要同环境直接测量\\
+\bottomrule\end{tabularx}
+\end{table}
+
+综合全部实验可以看到，每一种 SFT 方案都有部分指标比基线下降。Generic 的 Live AST 提升约 3.85 个百分点（\(p=0.164\)），Neg0 的 All-AST 只提升了 0.50 个百分点（\(p=0.630\)），均未达到常用的显著性标准。只看某项表现最好的成绩，会忽略误调用、漏参和多轮任务中的问题。因此，我们从五个方面分别判断模型的工具使用能力是否真正得到增强。
+
+\paragraph{调用格式。} 在训练与推理模式一致时，Neg0、Generic、Calibrated 的输出可解析率都高于基线，说明微调能够让模型更稳定地按照格式调用工具。但是，Targeted 切换到思考模式后，可解析率明显下降。\textbf{判断：非思考模式下的格式遵循能力有所增强，但无法直接推广至思考模式。}
+
+\paragraph{调用语义。} 微调后，模型在工具选择和并行调用拆分上的部分错误减少，Targeted 也改善了无关工具的误调用，微调模型还修复了部分错误日期。但漏填、过填可选参数，以及缺少必填参数时仍直接调用的问题依然存在。\textbf{判断：工具选择和部分复杂调用能力得到增强，但参数理解及调用时机仍未全面改善。}
+
+\paragraph{任务完成。} Calibrated 在多轮题中比基线多完成 5 道（相对增加约 71\%），首次答对 2 道缺工具题，在长上下文类别答对 4 道。不过仍有 88 道题失败，差异也未达到 5\% 的显著性标准。Live Simple 经复核后由基线的 77\% 提升至 Calibrated 的 85\%，但这里使用的是本次复核标准。\textbf{判断：在部分任务上有所改善，多轮任务整体完成能力仍然较弱。}
+
+\paragraph{泛化能力。} 增加 6 个干扰工具并打乱顺序后，Generic 与 Calibrated 仍保持较高的工具选择率；更换函数名后，两者工具选择率均为 95\%，比基线高 5 个百分点。然而，在不同编程语言、不同拒答场景以及不同推理模式下，微调收益并不一致。\textbf{判断：面对本实验设置的候选工具变化时，部分模型更稳健，但尚不能证明广泛的泛化能力提升。}
+
+\paragraph{资源效率。} 表~\ref{tab:resource} 列出了各组实际训练数据量、用于计算训练损失的 token 数、训练时间和峰值内存。Calibrated 在 M5 16 GB 上约 21 分钟完成训练，内存约 6.8 GB，但各组硬件和运行条件未统一。非思考 SFT 的平均输出 token 数普遍更少，而基线采用思考模式时，部分复杂单轮任务仍取得更高准确率。\textbf{判断：LoRA 微调的资源门槛较低，但不能完全代替推理时的思考。}
+
+\begin{table}[!htb]\centering
+\caption{训练日志与长度筛选后的实际数据量}\label{tab:resource}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+模型 & 训练 / 验证 & 监督 token 数 & 用时（分） & 峰值（GB）\\\midrule
+Generic &2,994 / 200&66,477&40.8&6.64\\
+Targeted &2,932 / 197&73,611&49.3&7.27\\
+Neg0 &2,918 / 193&85,772&122.5&6.91\\
+Neg10 &2,927 / 193&78,123&22.8&6.74\\
+Calibrated &2,930 / 194&81,761&20.9&6.88\\\bottomrule
+\end{tabular}
+\tabnote{项目记录存在不同运行用时，未在同样硬件及负载下进行速度比较。}
+\end{table}
+
+\FloatBarrier
+\subsection{可能的原因与后续验证方法}
+\textbf{调用倾向。} 正例反复呈现给定工具后的调用轨迹，可能改变「看到工具即调用」的默认行为。加入无调用数据后，工具与意图无关时的误调用减少。要区分「无工具可用」与「工具可用但信息不足」两种训练信号，可以构建同一任务的成对样本，保持工具描述和意图相同，仅对必填参数是否已知作变动，并分别评分无调用、追问字段是否正确及信息补齐后是否调用。
+
+\textbf{参数与用户要求的一致性。} 筛选较完整的训练样本后，模型更少漏填参数，但也更容易多填参数。可在独立题集为每个可选参数标注其依据（用户明确给出、可从上下文推导、schema 默认、用户未提及）。基于这一标注分别统计已知参数的填写比例和多填率。对同一正负样本池固定抽样或匹配用于计算训练损失的 token 预算，再改变筛选规则或 loss 权重，可以更直接检验 token 构成与调用决策的关系。
+
+\textbf{评测是否准确。} 单轮 AST 主要检查调用结构及参数是否符合参考答案，失败项复核可定位参考写法或 schema 引发的误判。更全面的复核应随机抽取官方判对与判错输出，隐去模型名，请多位审阅者独立判断并统计一致性，同时记录真实后端是否接受输出。对候选工具变化，可设置只乱序、只增加干扰工具、两者并用三种条件，从而分开估计顺序与干扰工具数量的影响。
+
+\paragraph{哪些结论已得到实验支持？} 四项深入实验说明：改变正负样本比例会影响调用和拒答表现；筛选可选参数填写较完整的数据能减少漏填，但也可能带来过填；面对候选工具变化时，部分微调模型选工具更准确；自动评测也会因 schema 与参考答案的差异而误判部分合理输出。至于性能变化有多少来自参数填写习惯、正负样本对训练的影响或模型自身理解能力的变化，目前还无法分别计算。这些解释应当视为待验证的假设，而不是已证明的因果关系。
+
+\subsection{局限性与后续验证}
+实验仅覆盖一种基座、量化方案与训练种子。Bootstrap 置信区间和 McNemar 检验反映的是测试题上的差异，不能说明重新训练后结果是否稳定；部分小类仅有 16 至 25 道题。任务开发使用了基准反馈，因此后续方案的结果还需要独立测试集验证。下一步可以先固定实验设置，使用独立的测试集，并用不同随机种子重复训练，报告各主要指标的提升幅度和置信区间。
+
+真实工具交互还有更长上下文、执行失败恢复、网络搜索、外部记忆和格式变动等场景。本作业没有覆盖对应专项。资源记录显示本地训练可行，但峰值内存与用时跨运行条件，仍需在同硬件与同负载下测量训练吞吐和端到端响应时延。还可比较针对性 SFT、强化学习与知识蒸馏。
+
+\begin{table}[!htb]
+\centering\caption{尚未解决的问题与后续验证方案}\label{tab:future}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}YY@{}}\toprule
+研究问题 & 当前局限 & 可操作的验证设计\\\midrule
+全维度增强 & 不同训练组各有收益和退化 & 正负 token 配比、缺参追问、用户条件可选参数；RL/双模式 CoT 蒸馏\\
+长期与开放环境 & 多轮最高 12\%，未测网络搜索、记忆及格式敏感性 & 10 轮以上任务、工具异常恢复、外部记忆\\
+模型规模与随机性 & 单基座、单量化与 seed=42 & 0.6B/4B/8B、不同架构与种子，报告重复训练波动\\
+真实工具执行情况 & 人工复核不能替代 API 执行 & API-Bank 或真实 REST/SQL 沙箱，核实语义等价参数的后端通过率\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{结论}
+本文以 Qwen3-1.7B 为基础模型，完成了基线能力评测、五种 LoRA 微调方案和四项自主探索。研究发现，小语言模型的工具使用能力可以通过监督微调得到一定改善，但不同能力之间存在明显的取舍。纯正样本可以帮助模型选对工具、拆分复杂调用，却容易让模型在无适用工具时也发起调用。引入无调用负样本能够改善拒答，但也可能造成正常调用减少和可选参数漏填。筛选参数填写较完整的训练样本能够减少漏填，同时可能增加不必要的参数。Calibrated 的多轮完成率由基线的 7\% 升至 12\%，仍需更多题目和随机种子验证。压力测试表明部分微调模型能够更好地应对工具名称和候选列表变化，而逐题复核发现部分 Live 任务的分数也受到评测规则影响。因此，我们认为小语言模型的部分工具使用能力确实得到了增强，但准确判断调用时机、理解参数要求及完成多轮任务仍是下一步需要重点解决的问题。
+
+\FloatBarrier
+\appendix
+\section{逐类评测结果}
+\begin{table}[!htb]\centering\caption{主评测逐类成绩（\%）与实际样本量}\label{tab:full}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+类别 & \(n/\)全量 & 基线 & Generic & Targeted & Neg0 & Neg10 & Calib.\\\midrule
+simple\_python &400/400&92.25&89.25&82.25&89.50&84.75&89.75\\
+simple\_java &100/100&63.00&60.00&62.00&65.00&62.00&60.00\\
+simple\_javascript &50/50&66.00&54.00&56.00&62.00&64.00&54.00\\
+multiple &200/200&92.50&93.00&88.50&90.50&89.00&90.50\\
+parallel &200/200&82.00&81.00&76.00&85.00&80.00&82.00\\
+parallel\_multiple &200/200&75.50&82.00&77.50&82.00&79.00&79.50\\
+irrelevance &240/240&86.25&0.42&92.50&31.25&87.08&75.83\\\midrule
+live\_simple &100/258&65.00&69.00&62.00&67.00&71.00&69.00\\
+live\_multiple &120/1,053&62.50&64.17&55.00&61.67&59.17&56.67\\
+live\_parallel &16/16&62.50&68.75&50.00&56.25&68.75&68.75\\
+live\_parallel\_multiple &24/24&58.33&70.83&79.17&70.83&62.50&54.17\\
+live\_irrelevance &120/884&80.83&4.17&83.33&20.00&76.67&70.83\\
+live\_relevance &16/16&81.25&100.00&81.25&93.75&81.25&87.50\\\midrule
+multi\_turn\_base &25/200&4.00&0.00&4.00&--&--&12.00\\
+multi\_turn\_miss\_func &25/200&0.00&0.00&0.00&--&--&8.00\\
+multi\_turn\_miss\_param &25/200&12.00&0.00&8.00&--&--&12.00\\
+multi\_turn\_long\_context &25/200&12.00&0.00&4.00&--&--&16.00\\\bottomrule
+\end{tabular}
+\tabnote{\modelnote{} Calib. 指 Calibrated。短横线表示该项尚未评测。Non-Live 7 类为全量，其余按 \(n/\)全量区分。}
+\end{table}
+
+\section{成员分工与个人总结}
+\begin{table}[!htb]
+    \centering
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabularx}{\linewidth}{
+        >{\centering\arraybackslash}p{1.5cm}
+        >{\centering\arraybackslash}p{4cm}
+        >{\raggedright\arraybackslash}X}
+        \toprule
+        成员 & 成员分工 & 个人总结 \\
+        \midrule
+
+        程昕宇 &
+        结果汇总、实验报告与 PPT 制作、汇报 &
+        通过整理和分析实验结果，我加深了对小语言模型工具使用能力及其局限的理解，认识到训练数据、实验设计和评价指标的重要性，同时提升了实验分析、科研写作与团队协作能力。 \\
+
+        王大禹 &
+        探查小模型的工具使用能力、设计并验证能力增强方法 &
+        通过搭建基线评测流程并开展监督微调对照实验，我深入理解了小模型在参数生成、拒答判断与多轮交互上的短板，体会到训练数据配比和错误归因的关键作用，同时提升了实验设计与代码复现能力。 \\
+
+        邱梓涵 &
+        围绕问题开展深入探索、开放式讨论 &
+        通过围绕监督微调效果开展深入探索、泛化测试与开放讨论，我加深了对 SFT 作用机制与小模型能力边界的理解，体会到多维验证和批判审视评测结果的重要性，同时提升了问题分析与研究总结能力。 \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{12}
+\small\raggedright\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{toolformer} Schick T, Dwivedi-Yu J, Dessì R, et al. Toolformer: Language Models Can Teach Themselves to Use Tools. NeurIPS, 2023. \url{https://arxiv.org/abs/2302.04761}
+\bibitem{react} Yao S, Zhao J, Yu D, et al. ReAct: Synergizing Reasoning and Acting in Language Models. ICLR, 2023. \url{https://arxiv.org/abs/2210.03629}
+\bibitem{apibank} Li M, Song F, Yu B, et al. API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs. EMNLP, 2023. \url{https://arxiv.org/abs/2304.08244}
+\bibitem{qwen} Qwen Team. Qwen3-1.7B Model Card. \url{https://huggingface.co/Qwen/Qwen3-1.7B}
+\bibitem{bfcl} Berkeley Gorilla Team. Berkeley Function Calling Leaderboard V4. 实验记录的评分版本为 \code{bfcl-eval==2026.3.23}。 \url{https://gorilla.cs.berkeley.edu/leaderboard.html}
+\bibitem{lora} Hu E J, Shen Y, Wallis P, et al. LoRA: Low-Rank Adaptation of Large Language Models. ICLR, 2022. \url{https://arxiv.org/abs/2106.09685}
+\bibitem{xlam} Salesforce. xLAM Function Calling 60k Dataset. \url{https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k}
+\bibitem{toolace} Team-ACE. ToolACE Dataset. \url{https://huggingface.co/datasets/Team-ACE/ToolACE}
+\bibitem{materials} 课程任务书：《小语言模型 tool use 能力的探究与增强》。
+\end{thebibliography}
+
+\end{document}

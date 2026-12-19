@@ -13,5 +13,10 @@ results/*/checkpoints/
 *.safetensors
 !adapters/**/adapters.safetensors
 !adapters/**/adapter_model.safetensors
+report/*.aux
+report/*.log
+report/*.out
+report/*.gz
+report/*.toc
 logs/
 .env
